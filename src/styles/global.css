@@ -161,12 +161,14 @@ svg {
 
 .site-nav__links a,
 .site-nav__languages a,
+.site-nav__languages span[aria-current="true"],
 .site-nav__signature {
     position: relative;
 }
 
 .site-nav__links a::after,
 .site-nav__languages a::after,
+.site-nav__languages span[aria-current="true"]::after,
 .site-nav__signature::after {
     background: currentColor;
     bottom: -8px;
@@ -182,8 +184,10 @@ svg {
 
 .site-nav__links a:hover::after,
 .site-nav__languages a:hover::after,
+.site-nav__languages a:focus-visible::after,
 .site-nav__signature:hover::after,
-.site-nav__links a[aria-current="page"]::after {
+.site-nav__links a[aria-current="page"]::after,
+.site-nav__languages span[aria-current="true"]::after {
     transform: scaleX(1);
     transform-origin: left;
 }
@@ -197,6 +201,10 @@ svg {
 
 .site-nav__languages span[aria-current="true"] {
     color: var(--olive);
+}
+
+.site-nav__languages span[aria-current="true"]::after {
+    background: var(--ink);
 }
 
 .site-nav__languages > span[aria-hidden="true"] {
