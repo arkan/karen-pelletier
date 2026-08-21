@@ -1,38 +1,22 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import { Image } from "astro:assets";
-import FourOhFour from "../images/404.png";
 ---
 
-<Layout title="404" description="Page not found">
-	<div class="text-center mt-15">
-		<h1 class="text-4xl mt-0 mb-0 font-extrabold">Page not found</h1>
-
-		<h2
-			class="text-xl mt-0 mb-0 font-normal text-neutral-500 dark:text-neutral-400"
-		>
-			Oops, this page does not exist.
-		</h2>
-
-		<div class="mt-1">
-			<div class="text-gray-700">
-				<div class="w-60 mx-auto">
-					<Image
-						src={FourOhFour}
-						alt="404"
-						width={240}
-						height={240}
-						quality={70}
-					/>
-				</div>
-			</div>
-			<p class="mt-10">
-				You can go back to the <a
-					class="link link-hover link-primary"
-					href="/">home page</a
-				> or contact me
-				<a class="link link-hover link-primary" href="/#about">here</a>.
-			</p>
-		</div>
-	</div>
+<Layout
+    title="Page not found · Karen Pelletier"
+    description="The requested page could not be found."
+    language="en"
+    page="plain"
+    canonicalPath="/404.html"
+    alternatePath="/fr/"
+    robots="noindex, follow"
+>
+    <main id="main-content" class="not-found">
+        <p>404</p>
+        <h1>That page has moved beyond the current.</h1>
+        <a class="archive-link" href="/">
+            Return to the profile
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m0 0-5-5m5 5-5 5" /></svg>
+        </a>
+    </main>
 </Layout>

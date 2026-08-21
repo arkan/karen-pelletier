@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+    <rect width="64" height="64" fill="#faf6f2"/>
+    <path d="M0 44c14-10 23 8 37-1s18-4 27 2v19H0Z" fill="#f2e5d8"/>
+    <path d="M0 44c14-10 23 8 37-1s18-4 27 2" fill="none" stroke="#747044" stroke-width="2"/>
+    <text x="8" y="31" fill="#55443b" font-family="Georgia,serif" font-size="24">KP</text>
+</svg>

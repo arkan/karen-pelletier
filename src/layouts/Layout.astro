@@ -1,28 +1,131 @@
 ---
 import "../styles/global.css";
-
-import Navbar from "../components/Navbar.astro";
 import Head from "../components/Head.astro";
-import Footer from "../components/Footer.astro";
-import { Picture } from "astro:assets";
+import SiteNavigation from "../components/SiteNavigation.astro";
+import { getProfileCopy, type Language } from "../data/profile";
 
-export interface Props {
-    title: string;
+interface Props {
+    title?: string;
     description?: string;
+    language?: Language;
+    page?: "home" | "publications" | "plain";
+    canonicalPath?: string;
+    alternatePath?: string;
+    robots?: string;
 }
 
-const { title, description = "Media Culture Researcher" } = Astro.props;
+const {
+    language = "en",
+    page = "plain",
+    canonicalPath = Astro.url.pathname,
+    alternatePath = language === "fr" ? "/" : "/fr/",
+    robots,
+} = Astro.props;
+const copy = getProfileCopy(language);
+const title = Astro.props.title ?? copy.title;
+const description = Astro.props.description ?? copy.description;
 ---
 
 <!doctype html>
-<html lang="en">
-    <Head {title} {description} />
-    <body class="bg-light-beige text-slate-900 min-h-screen flex flex-col">
-        <Navbar />
-        <!-- Main Content -->
-        <main id="home" class="flex-1 mx-auto px-0 w-full pt-16 pb-0">
-            <slot />
-        </main>
-        <Footer />
+<html lang={language}>
+    <Head {title} {description} {language} {canonicalPath} {alternatePath} {robots} />
+    <body id="top" data-page={page}>
+        <!--
+        THESIS: Opening Current turns an academic profile into a guided research record and refuses the generic card-based CV portfolio.
+        OWN-WORLD: Warm paper fields, olive and apricot chapters, hairline rules, high-contrast Ivymode display type, restrained Proxima Nova utility text, and one continuous wave.
+        STORY: Visitors understand Karen's research position, verify it through scholarly evidence, and continue to the archive, CV, or contact.
+        FIRST VIEWPORT: A left-aligned two-line name dominates a portrait-free full viewport; the research title sits above, a thin action below, and the original beige wave closes the frame.
+        FORM: User-pinned Opening Current, selected from local variants A–I; seed key user-pinned-I.
+        FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
+        -->
+        <a class="skip-link" href="#main-content">{copy.navigation.skip}</a>
+        <SiteNavigation {language} {page} />
+        <slot />
+
+        <script>
+            document.documentElement.classList.add("motion-ready");
+            const navigation = document.querySelector("[data-site-navigation]");
+            const menuToggle = document.querySelector("[data-menu-toggle]");
+            const menu = document.querySelector("[data-navigation-links]");
+            const opening = document.querySelector("[data-opening]");
+            const wave = document.querySelector("[data-opening-wave]");
+            const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+            const alternateLanguageLink = document.querySelector("[data-language-alternate]");
+
+            function setMenu(open: boolean) {
+                if (!(menuToggle instanceof HTMLButtonElement) || !(menu instanceof HTMLElement)) return;
+                menuToggle.setAttribute("aria-expanded", String(open));
+                menu.classList.toggle("is-open", open);
+                const label = menuToggle.querySelector("[data-menu-label]");
+                if (label) {
+                    label.textContent = open
+                        ? menuToggle.dataset.closeLabel ?? "Close menu"
+                        : menuToggle.dataset.openLabel ?? "Menu";
+                }
+            }
+
+            menuToggle?.addEventListener("click", () => {
+                setMenu(menuToggle.getAttribute("aria-expanded") !== "true");
+            });
+            menu?.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setMenu(false)));
+            window.addEventListener("keydown", (event) => {
+                if (event.key === "Escape") setMenu(false);
+            });
+
+            function updateAlternateLanguageTarget() {
+                if (!(alternateLanguageLink instanceof HTMLAnchorElement)) return;
+                const basePath = alternateLanguageLink.dataset.alternatePath;
+                if (!basePath) return;
+
+                const contactSection = document.getElementById("contact");
+                const viewportMiddle = window.innerHeight / 2;
+                const contactBounds = contactSection?.getBoundingClientRect();
+                const contactIsCurrent = document.body.dataset.page === "home"
+                    && contactBounds
+                    && contactBounds.top <= viewportMiddle
+                    && contactBounds.bottom >= viewportMiddle;
+
+                alternateLanguageLink.href = contactIsCurrent ? `${basePath}#contact` : basePath;
+            }
+
+            alternateLanguageLink?.addEventListener("pointerenter", updateAlternateLanguageTarget);
+            alternateLanguageLink?.addEventListener("focus", updateAlternateLanguageTarget);
+            alternateLanguageLink?.addEventListener("click", updateAlternateLanguageTarget);
+
+            let frameRequested = false;
+            function updateOpening() {
+                if (opening instanceof HTMLElement && navigation instanceof HTMLElement) {
+                    const threshold = Math.max(opening.offsetTop + opening.offsetHeight - 96, 0);
+                    navigation.classList.toggle("is-past-hero", window.scrollY >= threshold);
+                }
+
+                if (wave instanceof SVGElement && !reducedMotion.matches) {
+                    wave.style.setProperty("--wave-shift", `${Math.min(window.scrollY * 0.08, 28)}px`);
+                }
+                frameRequested = false;
+            }
+
+            if (opening) {
+                updateOpening();
+                window.addEventListener("scroll", () => {
+                    if (frameRequested) return;
+                    frameRequested = true;
+                    window.requestAnimationFrame(updateOpening);
+                }, { passive: true });
+            }
+
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("is-visible");
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12, rootMargin: "0px 0px -8%" });
+
+            document.querySelectorAll("[data-reveal], [data-line-reveal]").forEach((element) => {
+                revealObserver.observe(element);
+            });
+        </script>
     </body>
 </html>

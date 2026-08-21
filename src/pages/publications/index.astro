@@ -1,0 +1,19 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PublicationArchive from "../../components/PublicationArchive.astro";
+import { getProfileCopy } from "../../data/profile";
+
+const language = "en";
+const copy = getProfileCopy(language);
+---
+
+<Layout
+    title={`${copy.archive.title} · Karen Pelletier`}
+    description={copy.archive.description}
+    {language}
+    page="publications"
+    canonicalPath="/publications/"
+    alternatePath="/fr/publications/"
+>
+    <PublicationArchive {language} />
+</Layout>

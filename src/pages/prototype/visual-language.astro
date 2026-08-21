@@ -1,0 +1,3659 @@
+---
+const variants = ["A", "B", "C", "D", "E", "F", "G", "H", "I"] as const;
+const requestedVariant = Astro.url.searchParams.get("variant")?.toUpperCase();
+const variant = variants.includes(requestedVariant as (typeof variants)[number])
+    ? requestedVariant
+    : "A";
+
+if (import.meta.env.PROD) {
+    return Astro.redirect("/");
+}
+
+const portraitUrl = "/@fs/home/arkan/code/karen-pelletier/.orca/drops/Karen-Pelletier-Genève-222x300.jpg";
+const cvUrl = "/@fs/home/arkan/code/karen-pelletier/.orca/drops/CV%20Karen%20Pelletier_EN.pdf";
+const publicationUrl = "/documents/HNMR_vol5_no2_03.pdf";
+const linkedInUrl = "https://www.linkedin.com/in/karen-pelletier-gen%C3%A8ve/";
+const emailUrl = "mailto:karen@karenpelletier.ch";
+---
+
+<!doctype html>
+<html lang="en" data-variant={variant}>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width" />
+        <meta name="robots" content="noindex, nofollow" />
+        <title>Visual language prototype · Karen Pelletier</title>
+        <script is:inline>
+            const requestedPrototypeVariant = new URL(window.location.href).searchParams.get("variant")?.toUpperCase();
+            document.documentElement.dataset.variant = ["A", "B", "C", "D", "E", "F", "G", "H", "I"].includes(requestedPrototypeVariant)
+                ? requestedPrototypeVariant
+                : "A";
+        </script>
+    </head>
+    <body>
+        <!-- PROTOTYPE — Three visual-language variants, switchable via ?variant=, on /prototype/visual-language. -->
+        {
+            true && (
+                <main class="variant-a" data-prototype-variant="A">
+                    <nav class="a-nav" aria-label="Prototype navigation">
+                        <a href="#research-a">Research</a>
+                        <a href="#publication-a">Publications</a>
+                        <a href={cvUrl}>CV</a>
+                        <a href={emailUrl}>Contact</a>
+                        <span aria-label="English version selected">EN / FR</span>
+                    </nav>
+
+                    <section class="a-hero" id="research-a">
+                        <div class="a-identity">
+                            <h1>Karen<br />Pelletier</h1>
+                            <p class="a-role">Social Media &amp; Communication Researcher</p>
+                            <a class="a-action" href="#publication-a">Explore selected research</a>
+                        </div>
+
+                        <div class="a-projector" aria-label="Research themes and portrait">
+                            <div class="a-sheet a-sheet-blue">
+                                <span>Social Media</span>
+                                <strong>Platforms &amp;<br />Digital Cultures</strong>
+                            </div>
+                            <div class="a-sheet a-sheet-coral">
+                                <span>Public knowledge</span>
+                                <strong>Misinformation,<br />Trust &amp; Expertise</strong>
+                            </div>
+                            <div class="a-sheet a-sheet-moss">
+                                <span>Digital publics</span>
+                                <strong>Health<br />Communication</strong>
+                            </div>
+                            <figure class="a-portrait">
+                                <img src={portraitUrl} alt="Portrait of Karen Pelletier" />
+                                <figcaption>Digital methods · Ethnography · Visual network analysis</figcaption>
+                            </figure>
+                        </div>
+                    </section>
+
+                    <article class="a-publication" id="publication-a">
+                        <div class="a-publication-meta">
+                            <span>Peer-reviewed article</span>
+                            <strong>2021</strong>
+                        </div>
+                        <h2>Cancer Types: Their Social Media Coverage, Incidence and Distortion in French-Speaking Countries of the West</h2>
+                        <p>Health &amp; New Media Research · 5(2) · 190–219</p>
+                        <a href={publicationUrl}>Read the paper <span aria-hidden="true">↗</span></a>
+                    </article>
+                </main>
+            )
+        }
+
+        {
+            true && (
+                <main class="variant-b" data-prototype-variant="B">
+                    <nav class="b-nav" aria-label="Prototype navigation">
+                        <a class="b-brand" href="#top-b">Karen Pelletier</a>
+                        <div>
+                            <a href="#map-b">Research map</a>
+                            <a href="#publication-b">Selected work</a>
+                            <a href={cvUrl}>CV</a>
+                            <span aria-label="English version selected">EN / FR</span>
+                        </div>
+                    </nav>
+
+                    <section class="b-hero" id="top-b">
+                        <div class="b-copy">
+                            <h1>Researching how digital platforms reshape public knowledge.</h1>
+                            <p>Social Media &amp; Communication Researcher</p>
+                            <div class="b-actions">
+                                <a href="#publication-b">Follow the research</a>
+                                <a href={emailUrl}>Start a conversation</a>
+                            </div>
+                        </div>
+
+                        <div class="b-map" id="map-b" aria-label="Research map">
+                            <svg viewBox="0 0 720 490" role="img" aria-labelledby="map-title map-desc">
+                                <title id="map-title">Karen Pelletier research map</title>
+                                <desc id="map-desc">Three connected research territories lead to selected scholarly evidence.</desc>
+                                <path class="b-route" d="M86 310C196 158 250 144 344 224S505 372 634 128" />
+                                <path class="b-route-secondary" d="M178 88C242 174 336 176 390 102S512 76 592 212" />
+                                <circle class="b-node b-node-one" cx="86" cy="310" r="11" />
+                                <circle class="b-node b-node-two" cx="344" cy="224" r="11" />
+                                <circle class="b-node b-node-three" cx="634" cy="128" r="11" />
+                                <circle class="b-node b-node-small" cx="178" cy="88" r="7" />
+                                <circle class="b-node b-node-small" cx="390" cy="102" r="7" />
+                                <text x="38" y="350">Health communication</text>
+                                <text x="264" y="264">Misinformation &amp; trust</text>
+                                <text x="470" y="110">Platforms &amp; digital cultures</text>
+                            </svg>
+                            <figure class="b-portrait">
+                                <img src={portraitUrl} alt="Portrait of Karen Pelletier" />
+                                <figcaption>Karen Pelletier</figcaption>
+                            </figure>
+                            <p class="b-methods">Digital methods connect every territory.</p>
+                        </div>
+                    </section>
+
+                    <article class="b-publication" id="publication-b">
+                        <div class="b-publication-year">2021</div>
+                        <div>
+                            <p>Selected evidence · Health &amp; New Media Research</p>
+                            <h2>Cancer Types: Their Social Media Coverage, Incidence and Distortion in French-Speaking Countries of the West</h2>
+                        </div>
+                        <a href={publicationUrl} aria-label="Read Cancer Types paper">
+                            <svg viewBox="0 0 48 48" aria-hidden="true">
+                                <path d="M14 34 34 14M18 14h16v16" />
+                            </svg>
+                        </a>
+                    </article>
+                </main>
+            )
+        }
+
+        {
+            true && (
+                <main class="variant-c" data-prototype-variant="C">
+                    <nav class="c-nav" aria-label="Prototype navigation">
+                        <a href="#top-c">Karen Pelletier</a>
+                        <div>
+                            <a href="#publication-c">Index</a>
+                            <a href={linkedInUrl}>LinkedIn</a>
+                            <a href={cvUrl}>CV</a>
+                            <span aria-label="English version selected">EN / FR</span>
+                        </div>
+                    </nav>
+
+                    <section class="c-hero" id="top-c">
+                        <div class="registration c-reg-one" aria-hidden="true" />
+                        <div class="registration c-reg-two" aria-hidden="true" />
+                        <header class="c-title">
+                            <h1>Karen Pelletier</h1>
+                            <p>Social Media &amp; Communication Researcher</p>
+                        </header>
+
+                        <figure class="c-portrait">
+                            <img src={portraitUrl} alt="Portrait of Karen Pelletier" />
+                            <figcaption>Portrait plate · Academic profile</figcaption>
+                        </figure>
+
+                        <div class="c-statement">
+                            <p>Social media, platforms and digital cultures</p>
+                            <p>Misinformation, trust and expertise</p>
+                            <p>Health communication and digital publics</p>
+                        </div>
+
+                        <div class="c-seal" aria-label="Research profile verified from curriculum vitae">
+                            <span>Research profile</span>
+                            <strong>KP</strong>
+                        </div>
+                    </section>
+
+                    <article class="c-publication" id="publication-c">
+                        <div class="registration c-reg-three" aria-hidden="true" />
+                        <p class="c-pub-type">Peer-reviewed article · 2021</p>
+                        <h2>Cancer Types: Their Social Media Coverage, Incidence and Distortion in French-Speaking Countries of the West</h2>
+                        <div class="c-credits">
+                            <span>Pelletier, K. &amp; Zimmerli, V.</span>
+                            <span>Health &amp; New Media Research · 5(2) · 190–219</span>
+                            <a href={publicationUrl}>Open PDF</a>
+                        </div>
+                    </article>
+                </main>
+            )
+        }
+
+        {
+            true && (
+                <main class="variant-d" data-prototype-variant="D">
+                    <nav class="d-nav" aria-label="Prototype navigation">
+                        <a href="#top-d">Karen Pelletier</a>
+                        <div>
+                            <a href="#themes-d">Research</a>
+                            <a href="#publication-d">Publications</a>
+                            <a href={cvUrl}>CV</a>
+                            <span aria-label="English version selected">EN / FR</span>
+                        </div>
+                    </nav>
+
+                    <section class="d-hero" id="top-d">
+                        <header class="d-title">
+                            <h1>Karen<br />Pelletier</h1>
+                            <p>Social Media &amp; Communication Researcher</p>
+                            <a href="#publication-d">Trace the research</a>
+                        </header>
+
+                        <figure class="d-portrait">
+                            <img src={portraitUrl} alt="Portrait of Karen Pelletier" />
+                            <figcaption>Digital methods across public knowledge and platform cultures</figcaption>
+                        </figure>
+
+                        <div class="d-themes" id="themes-d">
+                            <span>Platforms &amp; Digital Cultures</span>
+                            <span>Misinformation, Trust &amp; Expertise</span>
+                            <span>Health Communication &amp; Digital Publics</span>
+                        </div>
+
+                        <svg class="d-current" viewBox="0 0 1440 520" preserveAspectRatio="none" aria-hidden="true">
+                            <path class="d-fill-one" d="M0 228C168 165 270 326 446 260S704 106 900 224s296 117 540-4v300H0Z" />
+                            <path class="d-fill-two" d="M0 352c198-122 326 86 530-8s277-73 437 11 280 58 473-48v213H0Z" />
+                            <path class="d-line" d="M0 228C168 165 270 326 446 260S704 106 900 224s296 117 540-4" />
+                            <path class="d-line d-line-secondary" d="M0 352c198-122 326 86 530-8s277-73 437 11 280 58 473-48" />
+                        </svg>
+
+                        <article class="d-publication" id="publication-d">
+                            <p>Selected publication · 2021</p>
+                            <h2>Cancer Types: Their Social Media Coverage, Incidence and Distortion in French-Speaking Countries of the West</h2>
+                            <a href={publicationUrl}>Read PDF</a>
+                        </article>
+                    </section>
+                </main>
+            )
+        }
+
+        {
+            true && (
+                <main class="variant-e" data-prototype-variant="E">
+                    <nav class="e-nav" aria-label="Prototype navigation">
+                        <a href="#top-e">Karen Pelletier</a>
+                        <div>
+                            <a href="#research-e">Research</a>
+                            <a href="#publication-e">Publications</a>
+                            <a href={linkedInUrl}>LinkedIn</a>
+                            <span aria-label="English version selected">EN / FR</span>
+                        </div>
+                    </nav>
+
+                    <section class="e-hero" id="top-e">
+                        <header class="e-title">
+                            <h1>Karen Pelletier</h1>
+                            <p>Social Media &amp; Communication Researcher</p>
+                        </header>
+
+                        <div class="e-research" id="research-e">
+                            <p>Platforms shape culture.</p>
+                            <p>Information reshapes trust.</p>
+                            <p>Digital methods make these movements visible.</p>
+                        </div>
+
+                        <figure class="e-portrait">
+                            <img src={portraitUrl} alt="Portrait of Karen Pelletier" />
+                        </figure>
+
+                        <svg class="e-horizon" viewBox="0 0 1440 500" preserveAspectRatio="none" aria-hidden="true">
+                            <path class="e-wave-back" d="M0 170c234 88 338-120 570-46s319 147 482 70 238-56 388 21v285H0Z" />
+                            <path class="e-wave-front" d="M0 307c168-91 330-44 480 20s304 56 470-39 330-32 490 45v167H0Z" />
+                        </svg>
+
+                        <article class="e-publication" id="publication-e">
+                            <div>
+                                <span>2021</span>
+                                <p>Selected publication</p>
+                            </div>
+                            <h2>Cancer Types: Their Social Media Coverage, Incidence and Distortion in French-Speaking Countries of the West</h2>
+                            <a href={publicationUrl} aria-label="Open selected publication">
+                                <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 34 34 14M18 14h16v16" /></svg>
+                            </a>
+                        </article>
+                    </section>
+                </main>
+            )
+        }
+
+        {
+            true && (
+                <main class="variant-f" data-prototype-variant="F">
+                    <nav class="f-nav" aria-label="Prototype navigation">
+                        <a class="f-brand" href="#top-f">Karen Pelletier</a>
+                        <div>
+                            <a href="#research-f">Research</a>
+                            <a href="#work-f">Current work</a>
+                            <a href="#publications-f">Publications</a>
+                            <a href="#teaching-f">Teaching</a>
+                        </div>
+                        <span>EN / FR</span>
+                    </nav>
+
+                    <section class="f-hero" id="top-f">
+                        <div class="f-hero-copy">
+                            <p class="f-kicker">Social Media &amp; Communication Researcher</p>
+                            <h1>Karen<br />Pelletier</h1>
+                            <a href="#research-f">Follow the current <span aria-hidden="true">↓</span></a>
+                        </div>
+                        <figure class="f-portrait">
+                            <img src={portraitUrl} alt="Portrait of Karen Pelletier" />
+                            <figcaption>Researching public knowledge across digital platforms</figcaption>
+                        </figure>
+                        <svg class="f-hero-current" viewBox="0 0 1440 480" preserveAspectRatio="none" aria-hidden="true">
+                            <path class="f-current-back" d="M0 188c158-92 282 77 443-5s283-116 443-1 306 78 554-44v342H0Z" />
+                            <path class="f-current-front" d="M0 314c181-84 292 65 466-14s301-61 467 22 293 39 507-62v220H0Z" />
+                            <path class="f-current-line" d="M0 188c158-92 282 77 443-5s283-116 443-1 306 78 554-44" />
+                        </svg>
+                    </section>
+
+                    <section class="f-research f-chapter" id="research-f">
+                        <header class="f-chapter-heading" data-scroll-reveal>
+                            <span>01</span>
+                            <div>
+                                <p>Research field</p>
+                                <h2>Following how knowledge moves.</h2>
+                            </div>
+                        </header>
+                        <div class="f-theme-stream">
+                            <article data-scroll-reveal>
+                                <span>Position 01</span>
+                                <h3>Social Media, Platforms &amp; Digital Cultures</h3>
+                            </article>
+                            <article data-scroll-reveal>
+                                <span>Position 02</span>
+                                <h3>Misinformation, Trust &amp; Expertise</h3>
+                            </article>
+                            <article data-scroll-reveal>
+                                <span>Position 03</span>
+                                <h3>Health Communication &amp; Digital Publics</h3>
+                            </article>
+                            <svg viewBox="0 0 1200 260" preserveAspectRatio="none" aria-hidden="true">
+                                <path d="M0 148c175-120 271 91 452-12s282-82 421 7 205 64 327-29" />
+                                <path d="M0 175c175-120 271 91 452-12s282-82 421 7 205 64 327-29" />
+                            </svg>
+                        </div>
+                        <p class="f-methods" data-scroll-reveal>Digital methods · Digital ethnography · Visual network analysis · Qualitative–quantitative approaches</p>
+                    </section>
+
+                    <section class="f-work f-chapter" id="work-f">
+                        <header class="f-chapter-heading" data-scroll-reveal>
+                            <span>02</span>
+                            <div>
+                                <p>Current research</p>
+                                <h2>UnMiSSeD /<br />The Great Yoga Split</h2>
+                            </div>
+                        </header>
+                        <div class="f-work-index" data-scroll-reveal>
+                            <p>One central research narrative</p>
+                            <strong>02</strong>
+                            <p>Manuscripts in preparation</p>
+                        </div>
+                        <div class="f-orbit" aria-hidden="true">
+                            <span>platform cultures</span>
+                            <span>misinformation</span>
+                            <span>expertise</span>
+                        </div>
+                    </section>
+
+                    <section class="f-publications f-chapter" id="publications-f">
+                        <header class="f-chapter-heading" data-scroll-reveal>
+                            <span>03</span>
+                            <div>
+                                <p>Selected evidence</p>
+                                <h2>Publications</h2>
+                            </div>
+                        </header>
+                        <article class="f-featured-publication" data-scroll-reveal>
+                            <div class="f-pub-year">2021</div>
+                            <div>
+                                <p>Peer-reviewed article · Health &amp; New Media Research · 5(2)</p>
+                                <h3>Cancer Types: Their Social Media Coverage, Incidence and Distortion in French-Speaking Countries of the West</h3>
+                                <p>Pelletier, K. &amp; Zimmerli, V.</p>
+                            </div>
+                            <a href={publicationUrl}>Read PDF <span aria-hidden="true">↗</span></a>
+                        </article>
+                        <div class="f-output-counts" data-scroll-reveal>
+                            <p><strong>06</strong><span>Published works</span></p>
+                            <p><strong>02</strong><span>Works in progress</span></p>
+                            <p><strong>01</strong><span>Doctoral thesis</span></p>
+                        </div>
+                    </section>
+
+                    <section class="f-teaching f-chapter" id="teaching-f">
+                        <header class="f-chapter-heading" data-scroll-reveal>
+                            <span>04</span>
+                            <div>
+                                <p>Teaching · 2024—2026</p>
+                                <h2>From methods to public problems.</h2>
+                            </div>
+                        </header>
+                        <ol class="f-course-list" data-scroll-reveal>
+                            <li>Social Media Strategy</li>
+                            <li>The Construction of Public Problems</li>
+                            <li>Digital Visual Culture</li>
+                            <li>Communication Practice</li>
+                            <li>Qualitative Methods Seminar</li>
+                        </ol>
+                        <footer class="f-footer">
+                            <p>Continue the conversation.</p>
+                            <div>
+                                <a href={emailUrl}>Email</a>
+                                <a href={linkedInUrl}>LinkedIn</a>
+                                <a href={cvUrl}>Download CV · PDF</a>
+                            </div>
+                        </footer>
+                    </section>
+                </main>
+            )
+        }
+
+        {
+            true && (
+                <main class="variant-g" data-prototype-variant="G">
+                    <nav class="g-nav" aria-label="Prototype navigation">
+                        <a href="#top-g">KP</a>
+                        <div>
+                            <a href="#research-g">Research</a>
+                            <a href="#publications-g">Work</a>
+                            <a href="#teaching-g">Teaching</a>
+                            <span>EN / FR</span>
+                        </div>
+                    </nav>
+
+                    <section class="g-panel g-opening" id="top-g">
+                        <div class="g-opening-title" data-scroll-reveal>
+                            <p>Social Media &amp; Communication Researcher</p>
+                            <h1>Karen Pelletier</h1>
+                            <span>Academic research profile</span>
+                        </div>
+                        <figure class="g-portrait">
+                            <img src={portraitUrl} alt="Portrait of Karen Pelletier" />
+                        </figure>
+                        <a class="g-scroll-cue" href="#research-g">Explore the profile ↓</a>
+                        <svg class="g-wave g-wave-opening" viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true">
+                            <path d="M0 155c194 78 352-106 562-32s316 129 495 45 260-49 383 20v232H0Z" />
+                        </svg>
+                    </section>
+
+                    <section class="g-panel g-research" id="research-g">
+                        <header data-scroll-reveal>
+                            <span>01 / Research</span>
+                            <h2>Three movements<br />through digital public life.</h2>
+                        </header>
+                        <div class="g-theme-horizon" data-scroll-reveal>
+                            <article><span>01</span><h3>Platforms shape culture.</h3></article>
+                            <article><span>02</span><h3>Information reshapes trust.</h3></article>
+                            <article><span>03</span><h3>Health communication forms publics.</h3></article>
+                        </div>
+                        <p class="g-method-line">Connected through digital methods, ethnography and visual network analysis.</p>
+                        <svg class="g-wave g-wave-research" viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true">
+                            <path d="M0 217c166-98 347-87 522 2s310 106 475 14 291-85 443 12v175H0Z" />
+                        </svg>
+                    </section>
+
+                    <section class="g-panel g-publications" id="publications-g">
+                        <header data-scroll-reveal>
+                            <span>02 / Selected evidence</span>
+                            <h2>Research becomes a record.</h2>
+                        </header>
+                        <article class="g-publication" data-scroll-reveal>
+                            <div>
+                                <span>Peer-reviewed article</span>
+                                <strong>2021</strong>
+                            </div>
+                            <h3>Cancer Types: Their Social Media Coverage, Incidence and Distortion in French-Speaking Countries of the West</h3>
+                            <a href={publicationUrl}>Open PDF ↗</a>
+                        </article>
+                        <div class="g-current-work" data-scroll-reveal>
+                            <span>Now</span>
+                            <p>UnMiSSeD / The Great Yoga Split</p>
+                            <small>Two manuscripts in preparation</small>
+                        </div>
+                        <svg class="g-wave g-wave-publications" viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true">
+                            <path d="M0 176c222 116 372-79 581 3s300 116 472 39 266-79 387-11v213H0Z" />
+                        </svg>
+                    </section>
+
+                    <section class="g-panel g-teaching" id="teaching-g">
+                        <header data-scroll-reveal>
+                            <span>03 / Teaching</span>
+                            <h2>Ideas travel<br />through the classroom.</h2>
+                        </header>
+                        <div class="g-teaching-grid" data-scroll-reveal>
+                            <p>Social Media Strategy</p>
+                            <p>The Construction of Public Problems</p>
+                            <p>Digital Visual Culture</p>
+                            <p>Communication Practice</p>
+                            <p>Qualitative Methods Seminar</p>
+                        </div>
+                        <footer class="g-footer">
+                            <h2>Let’s continue the conversation.</h2>
+                            <div>
+                                <a href={emailUrl}>Email</a>
+                                <a href={linkedInUrl}>LinkedIn</a>
+                                <a href={cvUrl}>Download CV · PDF</a>
+                            </div>
+                        </footer>
+                    </section>
+                </main>
+            )
+        }
+
+        {
+            true && (
+                <main class="variant-h" data-prototype-variant="H">
+                    <nav class="h-nav" aria-label="Prototype navigation">
+                        <a href="#top-h">Karen Pelletier</a>
+                        <div>
+                            <a href="#about-h">About</a>
+                            <a href="#research-h">Research</a>
+                            <a href="#publications-h">Publications</a>
+                            <a href="#teaching-h">Teaching</a>
+                        </div>
+                        <span>EN / FR</span>
+                    </nav>
+
+                    <section class="h-hero" id="top-h">
+                        <div class="h-hero-title" data-scroll-reveal>
+                            <p>Social Media &amp; Communication Researcher</p>
+                            <h1>Karen<br />Pelletier</h1>
+                        </div>
+                        <figure class="h-portrait">
+                            <img src={portraitUrl} alt="Portrait of Karen Pelletier" />
+                        </figure>
+                        <div class="h-hero-index">
+                            <span>01 Platform cultures</span>
+                            <span>02 Trust &amp; expertise</span>
+                            <span>03 Digital publics</span>
+                        </div>
+                        <svg class="h-tide h-tide-one" viewBox="0 0 1440 430" preserveAspectRatio="none" aria-hidden="true">
+                            <path d="M0 137c149-77 285 95 450 17s278-81 438 5 321 58 552-51v322H0Z" />
+                            <path d="M0 181c149-77 285 95 450 17s278-81 438 5 321 58 552-51" />
+                        </svg>
+                    </section>
+
+                    <div class="h-body">
+                        <aside class="h-index" aria-label="Page index">
+                            <p>Research profile</p>
+                            <a href="#about-h"><span>01</span>About</a>
+                            <a href="#research-h"><span>02</span>Research</a>
+                            <a href="#publications-h"><span>03</span>Publications</a>
+                            <a href="#teaching-h"><span>04</span>Teaching</a>
+                        </aside>
+                        <div class="h-stream">
+                            <section class="h-section h-about" id="about-h" data-scroll-reveal>
+                                <p class="h-section-number">01 / About</p>
+                                <h2>I study how digital platforms shape public knowledge.</h2>
+                                <div class="h-about-copy">
+                                    <p>My research connects social media and platform cultures, misinformation and expertise, and health communication.</p>
+                                    <p>Digital methods, digital ethnography, visual network analysis and qualitative–quantitative approaches run across this work.</p>
+                                </div>
+                            </section>
+
+                            <section class="h-section h-research" id="research-h" data-scroll-reveal>
+                                <p class="h-section-number">02 / Research</p>
+                                <h2>UnMiSSeD /<br />The Great Yoga Split</h2>
+                                <div class="h-research-row">
+                                    <p>Current research narrative</p>
+                                    <p>Two manuscripts in preparation</p>
+                                </div>
+                                <svg viewBox="0 0 900 220" preserveAspectRatio="none" aria-hidden="true">
+                                    <path d="M0 105c132-95 207 77 348-4s242-42 348 23 148 30 204-11" />
+                                </svg>
+                            </section>
+
+                            <section class="h-section h-publications" id="publications-h" data-scroll-reveal>
+                                <p class="h-section-number">03 / Publications</p>
+                                <article>
+                                    <div><span>2021</span><p>Peer-reviewed article</p></div>
+                                    <h2>Cancer Types: Their Social Media Coverage, Incidence and Distortion in French-Speaking Countries of the West</h2>
+                                    <a href={publicationUrl}>Read PDF ↗</a>
+                                </article>
+                                <div class="h-counts">
+                                    <span>06 published works</span>
+                                    <span>02 works in progress</span>
+                                    <span>01 doctoral thesis</span>
+                                </div>
+                            </section>
+
+                            <section class="h-section h-teaching" id="teaching-h" data-scroll-reveal>
+                                <p class="h-section-number">04 / Teaching · 2024—2026</p>
+                                <h2>Teaching across strategy, culture, public problems and methods.</h2>
+                                <ol>
+                                    <li>Social Media Strategy</li>
+                                    <li>The Construction of Public Problems</li>
+                                    <li>Digital Visual Culture</li>
+                                    <li>Communication Practice</li>
+                                    <li>Qualitative Methods Seminar</li>
+                                </ol>
+                            </section>
+
+                            <footer class="h-footer">
+                                <h2>Research is a conversation.</h2>
+                                <div>
+                                    <a href={emailUrl}>Email</a>
+                                    <a href={linkedInUrl}>LinkedIn</a>
+                                    <a href={cvUrl}>Download CV · PDF</a>
+                                </div>
+                            </footer>
+                        </div>
+                    </div>
+                </main>
+            )
+        }
+
+        {
+            true && (
+                <main class="variant-i" data-prototype-variant="I">
+                    <nav class="i-nav" aria-label="Prototype navigation" data-i-navigation>
+                        <a class="i-nav-signature" href="#top-i">Karen Pelletier</a>
+                        <button class="i-menu-toggle" type="button" aria-expanded="false" aria-controls="i-navigation-links" data-i-menu-toggle>Menu</button>
+                        <div class="i-nav-links" id="i-navigation-links" data-i-navigation-links>
+                            <a href="#about-i">About</a>
+                            <a href="#research-i">Research</a>
+                            <a href="#publications-i">Publications</a>
+                            <a href="#teaching-i">Teaching</a>
+                        </div>
+                        <span>EN / FR</span>
+                    </nav>
+
+                    <section class="i-hero" id="top-i" data-i-hero>
+                        <div class="i-hero-copy">
+                            <p class="i-role">Social Media &amp; Communication Researcher</p>
+                            <h1><span>Karen</span><span>Pelletier</span></h1>
+                            <a href="#about-i">Explore the research <span aria-hidden="true">↓</span></a>
+                        </div>
+                        <svg class="i-wave" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true" data-i-wave>
+                            <path class="i-wave-fill" d="M0 192 48 186.7C96 181 192 171 288 144S480 75 576 101.3 768 224 864 224s192-96 288-96 192 96 240 144l48 48v0H0Z" />
+                            <path class="i-wave-line" pathLength="1" d="M0 192 48 186.7C96 181 192 171 288 144S480 75 576 101.3 768 224 864 224s192-96 288-96 192 96 240 144l48 48" />
+                        </svg>
+                    </section>
+
+                    <div class="h-body i-body">
+                        <aside class="h-index i-index" aria-label="Page index">
+                            <p>Research profile</p>
+                            <a href="#about-i"><span>01</span>About</a>
+                            <a href="#research-i"><span>02</span>Research</a>
+                            <a href="#publications-i"><span>03</span>Publications</a>
+                            <a href="#teaching-i"><span>04</span>Teaching</a>
+                        </aside>
+                        <div class="h-stream">
+                            <section class="h-section h-about i-about" id="about-i">
+                                <p class="h-section-number" data-scroll-reveal>01 / About</p>
+                                <h2 data-scroll-reveal>I study how digital platforms shape public knowledge.</h2>
+                                <div class="h-about-copy" data-scroll-reveal>
+                                    <p>My research connects social media and platform cultures, misinformation and expertise, and health communication.</p>
+                                    <p>Digital methods, digital ethnography, visual network analysis and qualitative–quantitative approaches run across this work.</p>
+                                </div>
+                            </section>
+
+                            <section class="h-section h-research" id="research-i">
+                                <p class="h-section-number" data-scroll-reveal>02 / Research</p>
+                                <h2 data-scroll-reveal>UnMiSSeD /<br />The Great Yoga Split</h2>
+                                <div class="h-research-row" data-scroll-reveal>
+                                    <p>Current research narrative</p>
+                                    <p>Two manuscripts in preparation</p>
+                                </div>
+                                <svg viewBox="0 0 900 220" preserveAspectRatio="none" aria-hidden="true">
+                                    <path d="M0 105c132-95 207 77 348-4s242-42 348 23 148 30 204-11" />
+                                </svg>
+                            </section>
+
+                            <section class="h-section h-publications" id="publications-i">
+                                <p class="h-section-number" data-scroll-reveal>03 / Publications</p>
+                                <article data-scroll-reveal>
+                                    <div><span>2021</span><p>Peer-reviewed article</p></div>
+                                    <h2>Cancer Types: Their Social Media Coverage, Incidence and Distortion in French-Speaking Countries of the West</h2>
+                                    <a href={publicationUrl}>Read PDF ↗</a>
+                                </article>
+                                <div class="h-counts" data-scroll-reveal>
+                                    <span>06 published works</span>
+                                    <span>02 works in progress</span>
+                                    <span>01 doctoral thesis</span>
+                                </div>
+                            </section>
+
+                            <section class="h-section h-teaching" id="teaching-i">
+                                <p class="h-section-number" data-scroll-reveal>04 / Teaching · 2024—2026</p>
+                                <h2 data-scroll-reveal>Teaching across strategy, culture, public problems and methods.</h2>
+                                <ol data-scroll-reveal>
+                                    <li>Social Media Strategy</li>
+                                    <li>The Construction of Public Problems</li>
+                                    <li>Digital Visual Culture</li>
+                                    <li>Communication Practice</li>
+                                    <li>Qualitative Methods Seminar</li>
+                                </ol>
+                            </section>
+
+                            <footer class="h-footer">
+                                <h2 data-scroll-reveal>Research is a conversation.</h2>
+                                <div data-scroll-reveal>
+                                    <a href={emailUrl}>Email</a>
+                                    <a href={linkedInUrl}>LinkedIn</a>
+                                    <a href={cvUrl}>Download CV · PDF</a>
+                                </div>
+                            </footer>
+                        </div>
+                    </div>
+                </main>
+            )
+        }
+
+        <div class="prototype-switcher" role="group" aria-label="Choose a visual language variant">
+            <button type="button" data-cycle="previous" aria-label="Previous variant">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+            </button>
+            <output aria-live="polite" data-variant-label>{variant}</output>
+            <button type="button" data-cycle="next" aria-label="Next variant">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+            </button>
+        </div>
+
+        <script is:inline>
+            const prototypeVariants = [
+                { key: "A", name: "Transparent Seminar" },
+                { key: "B", name: "Research Atlas" },
+                { key: "C", name: "Signed Plate" },
+                { key: "D", name: "Topographic Current" },
+                { key: "E", name: "Research Horizon" },
+                { key: "F", name: "Currents in Depth" },
+                { key: "G", name: "Horizon Chapters" },
+                { key: "H", name: "Tidal Index" },
+                { key: "I", name: "Opening Current" },
+            ];
+
+            const activeVariant = document.documentElement.dataset.variant || "A";
+            const activeIndex = prototypeVariants.findIndex(({ key }) => key === activeVariant);
+            const label = document.querySelector("[data-variant-label]");
+
+            if (label) {
+                const current = prototypeVariants[activeIndex];
+                label.textContent = `${current.key} — ${current.name}`;
+            }
+
+            function showVariant(offset) {
+                const nextIndex = (activeIndex + offset + prototypeVariants.length) % prototypeVariants.length;
+                const url = new URL(window.location.href);
+                url.searchParams.set("variant", prototypeVariants[nextIndex].key);
+                window.location.assign(url);
+            }
+
+            document.querySelector('[data-cycle="previous"]')?.addEventListener("click", () => showVariant(-1));
+            document.querySelector('[data-cycle="next"]')?.addEventListener("click", () => showVariant(1));
+
+            window.addEventListener("keydown", (event) => {
+                const target = event.target;
+                const isEditing = target instanceof HTMLElement && (
+                    target.matches("input, textarea, [contenteditable='true']") ||
+                    target.closest("input, textarea, [contenteditable='true']")
+                );
+
+                if (isEditing) return;
+                if (event.key === "ArrowLeft") showVariant(-1);
+                if (event.key === "ArrowRight") showVariant(1);
+            });
+
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) entry.target.classList.add("is-visible");
+                });
+            }, { threshold: 0.12, rootMargin: "0px 0px -8%" });
+
+            document.querySelectorAll("[data-scroll-reveal]").forEach((element) => revealObserver.observe(element));
+
+            const iHero = document.querySelector("[data-i-hero]");
+            const iNavigation = document.querySelector("[data-i-navigation]");
+            const iWave = document.querySelector("[data-i-wave]");
+            const iMenuToggle = document.querySelector("[data-i-menu-toggle]");
+            const iMenu = document.querySelector("[data-i-navigation-links]");
+            const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+            let iFrameRequested = false;
+
+            function updateVariantI() {
+                if (!(iHero instanceof HTMLElement) || !(iNavigation instanceof HTMLElement)) return;
+
+                const heroThreshold = Math.max(iHero.offsetTop + iHero.offsetHeight - 96, 0);
+                iNavigation.classList.toggle("is-past-hero", window.scrollY >= heroThreshold);
+
+                if (iWave instanceof SVGElement && !prefersReducedMotion.matches) {
+                    const waveShift = Math.min(window.scrollY * 0.08, 28);
+                    iWave.style.setProperty("--i-wave-shift", `${waveShift}px`);
+                }
+
+                iFrameRequested = false;
+            }
+
+            if (document.documentElement.dataset.variant === "I") {
+                updateVariantI();
+                window.addEventListener("scroll", () => {
+                    if (iFrameRequested) return;
+                    iFrameRequested = true;
+                    window.requestAnimationFrame(updateVariantI);
+                }, { passive: true });
+
+                function setIMenu(open) {
+                    if (!(iMenuToggle instanceof HTMLButtonElement) || !(iMenu instanceof HTMLElement)) return;
+                    iMenuToggle.setAttribute("aria-expanded", String(open));
+                    iMenu.classList.toggle("is-open", open);
+                }
+
+                iMenuToggle?.addEventListener("click", () => {
+                    const isOpen = iMenuToggle.getAttribute("aria-expanded") === "true";
+                    setIMenu(!isOpen);
+                });
+
+                iMenu?.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setIMenu(false)));
+                window.addEventListener("keydown", (event) => {
+                    if (event.key === "Escape") setIMenu(false);
+                });
+            }
+        </script>
+    </body>
+</html>
+
+<style>
+    @font-face {
+        font-family: "prototype-proxima";
+        src: url("https://use.typekit.net/af/4b22bb/00000000000000007735e601/31/l?subset_id=2&fvd=n1&v=3") format("woff2");
+        font-display: swap;
+        font-style: normal;
+        font-weight: 100 900;
+    }
+
+    @font-face {
+        font-family: "prototype-ivy";
+        src: url("https://use.typekit.net/af/d15877/00000000000000007735ce78/31/l?primer=7cdcb44be4a7db8877ffa5c0007b8dd865b3bbc383831fe2ea177f62257a9191&fvd=n3&v=3") format("woff2");
+        font-display: swap;
+        font-style: normal;
+        font-weight: 300;
+    }
+
+    :global(*) {
+        box-sizing: border-box;
+    }
+
+    :global(html) {
+        scroll-behavior: smooth;
+    }
+
+    :global(body) {
+        margin: 0;
+        min-width: 320px;
+    }
+
+    :global(a) {
+        color: inherit;
+    }
+
+    :global(a:focus-visible),
+    :global(button:focus-visible) {
+        outline: 3px solid #2f6df6;
+        outline-offset: 4px;
+    }
+
+    :global(::selection) {
+        background: #bfd2ff;
+        color: #17191f;
+    }
+
+    .variant-a,
+    .variant-b,
+    .variant-c,
+    .variant-d,
+    .variant-e,
+    .variant-f,
+    .variant-g,
+    .variant-h,
+    .variant-i {
+        min-height: 100vh;
+    }
+
+    :global(main[data-prototype-variant]) {
+        display: none;
+    }
+
+    :global(html[data-variant="A"] main[data-prototype-variant="A"]),
+    :global(html[data-variant="B"] main[data-prototype-variant="B"]),
+    :global(html[data-variant="C"] main[data-prototype-variant="C"]),
+    :global(html[data-variant="D"] main[data-prototype-variant="D"]),
+    :global(html[data-variant="E"] main[data-prototype-variant="E"]),
+    :global(html[data-variant="F"] main[data-prototype-variant="F"]),
+    :global(html[data-variant="G"] main[data-prototype-variant="G"]),
+    :global(html[data-variant="H"] main[data-prototype-variant="H"]),
+    :global(html[data-variant="I"] main[data-prototype-variant="I"]) {
+        display: block;
+    }
+
+    :global([data-scroll-reveal]) {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 700ms ease, transform 850ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    :global([data-scroll-reveal].is-visible) {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* Variant A — Transparent Seminar */
+    .variant-a {
+        --a-paper: #f2f0ea;
+        --a-ink: #222630;
+        --a-blue: #315da8;
+        --a-coral: #d56d55;
+        --a-moss: #7c8b61;
+        background: var(--a-paper);
+        color: var(--a-ink);
+        font-family: "prototype-proxima", sans-serif;
+        overflow-x: clip;
+        padding: 28px clamp(24px, 4vw, 72px) 120px;
+    }
+
+    .a-nav {
+        align-items: center;
+        border-bottom: 1px solid color-mix(in srgb, var(--a-ink) 30%, transparent);
+        display: grid;
+        font-size: 0.75rem;
+        font-weight: 700;
+        gap: 28px;
+        grid-template-columns: repeat(4, auto) 1fr;
+        letter-spacing: 0.06em;
+        min-height: 52px;
+        text-transform: uppercase;
+    }
+
+    .a-nav a {
+        text-decoration: none;
+    }
+
+    .a-nav a:hover {
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 5px;
+    }
+
+    .a-nav span {
+        justify-self: end;
+    }
+
+    .a-hero {
+        align-items: center;
+        display: grid;
+        gap: clamp(40px, 7vw, 110px);
+        grid-template-columns: minmax(300px, 0.82fr) minmax(520px, 1.18fr);
+        margin: 0 auto;
+        min-height: 680px;
+        max-width: 1380px;
+        padding: 52px 0 34px;
+    }
+
+    .a-identity h1 {
+        font-family: "prototype-proxima", sans-serif;
+        font-size: clamp(4rem, 7.1vw, 5.75rem);
+        font-stretch: condensed;
+        font-weight: 500;
+        letter-spacing: -0.035em;
+        line-height: 0.82;
+        margin: 0;
+        text-transform: uppercase;
+    }
+
+    .a-role {
+        font-size: clamp(1.15rem, 1.7vw, 1.55rem);
+        line-height: 1.35;
+        margin: 36px 0 42px;
+        max-width: 21ch;
+    }
+
+    .a-action {
+        border-bottom: 2px solid var(--a-ink);
+        display: inline-block;
+        font-size: 0.86rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        padding: 0 0 9px;
+        text-decoration: none;
+        text-transform: uppercase;
+    }
+
+    .a-projector {
+        aspect-ratio: 1.15;
+        min-height: 520px;
+        position: relative;
+    }
+
+    .a-sheet {
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 210px;
+        padding: 24px;
+        position: absolute;
+        width: 44%;
+    }
+
+    .a-sheet span,
+    .a-portrait figcaption {
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+    }
+
+    .a-sheet strong {
+        font-size: clamp(1.1rem, 1.8vw, 1.65rem);
+        font-weight: 500;
+        line-height: 1.12;
+    }
+
+    .a-sheet-blue {
+        background: color-mix(in srgb, var(--a-blue) 91%, transparent);
+        left: 0;
+        top: 12%;
+        transform: rotate(-4deg);
+    }
+
+    .a-sheet-coral {
+        background: color-mix(in srgb, var(--a-coral) 90%, transparent);
+        right: 4%;
+        top: 0;
+        transform: rotate(3deg);
+    }
+
+    .a-sheet-moss {
+        background: color-mix(in srgb, var(--a-moss) 91%, transparent);
+        bottom: 0;
+        left: 22%;
+        transform: rotate(1deg);
+        z-index: 2;
+    }
+
+    .a-portrait {
+        background: var(--a-ink);
+        bottom: 6%;
+        color: var(--a-paper);
+        margin: 0;
+        padding: 12px 12px 14px;
+        position: absolute;
+        right: 0;
+        transform: rotate(-2deg);
+        width: 31%;
+        z-index: 4;
+    }
+
+    .a-portrait img {
+        display: block;
+        filter: saturate(0.82) contrast(1.03);
+        height: auto;
+        margin-bottom: 12px;
+        width: 100%;
+    }
+
+    .a-publication {
+        align-items: end;
+        border-top: 1px solid var(--a-ink);
+        display: grid;
+        gap: 32px;
+        grid-template-columns: 0.52fr 2fr 1fr auto;
+        margin: 0 auto;
+        max-width: 1380px;
+        padding: 28px 0;
+    }
+
+    .a-publication-meta {
+        display: flex;
+        flex-direction: column;
+        font-size: 0.72rem;
+        gap: 6px;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+    }
+
+    .a-publication h2 {
+        font-size: clamp(1.35rem, 2.1vw, 2rem);
+        font-weight: 500;
+        line-height: 1.15;
+        margin: 0;
+        max-width: 38ch;
+    }
+
+    .a-publication p {
+        font-size: 0.84rem;
+        line-height: 1.5;
+        margin: 0;
+    }
+
+    .a-publication > a {
+        font-size: 0.78rem;
+        font-weight: 700;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 5px;
+        white-space: nowrap;
+    }
+
+    /* Variant B — Research Atlas */
+    .variant-b {
+        --b-ink: #2e2431;
+        --b-paper: #f0d9ca;
+        --b-blue: #a9bfd1;
+        --b-moss: #aab99a;
+        --b-line: #684c68;
+        background: var(--b-ink);
+        color: var(--b-paper);
+        font-family: "Trebuchet MS", "Gill Sans", sans-serif;
+        padding: 0 clamp(24px, 4vw, 72px) 120px;
+    }
+
+    .b-nav {
+        align-items: center;
+        border-bottom: 1px solid color-mix(in srgb, var(--b-paper) 28%, transparent);
+        display: flex;
+        font-size: 0.77rem;
+        font-weight: 700;
+        justify-content: space-between;
+        letter-spacing: 0.04em;
+        min-height: 80px;
+        text-transform: uppercase;
+    }
+
+    .b-nav a {
+        text-decoration: none;
+    }
+
+    .b-nav > div {
+        display: flex;
+        gap: 30px;
+    }
+
+    .b-brand {
+        font-size: 1rem;
+    }
+
+    .b-hero {
+        align-items: center;
+        display: grid;
+        gap: clamp(36px, 5vw, 80px);
+        grid-template-columns: minmax(360px, 0.9fr) minmax(550px, 1.1fr);
+        margin: 0 auto;
+        max-width: 1400px;
+        min-height: 710px;
+        padding: 50px 0 30px;
+    }
+
+    .b-copy h1 {
+        font-family: "prototype-ivy", serif;
+        font-size: clamp(3.4rem, 5.7vw, 5.75rem);
+        font-weight: 400;
+        letter-spacing: -0.035em;
+        line-height: 0.98;
+        margin: 0;
+        max-width: 12ch;
+    }
+
+    .b-copy > p {
+        color: var(--b-blue);
+        font-size: 1.05rem;
+        line-height: 1.5;
+        margin: 34px 0;
+    }
+
+    .b-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .b-actions a {
+        border: 1px solid currentColor;
+        font-size: 0.76rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        padding: 13px 17px;
+        text-decoration: none;
+        text-transform: uppercase;
+    }
+
+    .b-actions a:first-child {
+        background: var(--b-paper);
+        color: var(--b-ink);
+    }
+
+    .b-map {
+        aspect-ratio: 1.25;
+        background: var(--b-paper);
+        color: var(--b-ink);
+        overflow: hidden;
+        position: relative;
+    }
+
+    .b-map svg {
+        display: block;
+        height: 100%;
+        width: 100%;
+    }
+
+    .b-map text {
+        fill: var(--b-ink);
+        font-family: "Trebuchet MS", sans-serif;
+        font-size: 17px;
+        font-weight: 700;
+    }
+
+    .b-route,
+    .b-route-secondary {
+        fill: none;
+        stroke: var(--b-line);
+        stroke-width: 3;
+    }
+
+    .b-route-secondary {
+        opacity: 0.55;
+        stroke-dasharray: 8 8;
+    }
+
+    .b-node-one { fill: #c96252; }
+    .b-node-two { fill: #647fa0; }
+    .b-node-three { fill: #72805f; }
+    .b-node-small { fill: var(--b-ink); }
+
+    .b-portrait {
+        background: var(--b-ink);
+        border: 8px solid var(--b-paper);
+        bottom: 18px;
+        left: 38%;
+        margin: 0;
+        padding: 8px;
+        position: absolute;
+        transform: rotate(2deg);
+        width: 22%;
+    }
+
+    .b-portrait img {
+        display: block;
+        filter: grayscale(1) contrast(1.1);
+        width: 100%;
+    }
+
+    .b-portrait figcaption {
+        color: var(--b-paper);
+        font-size: 0.64rem;
+        padding-top: 7px;
+        text-align: center;
+        text-transform: uppercase;
+    }
+
+    .b-methods {
+        bottom: 22px;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        margin: 0;
+        position: absolute;
+        right: 24px;
+        text-transform: uppercase;
+    }
+
+    .b-publication {
+        align-items: center;
+        border-top: 1px solid color-mix(in srgb, var(--b-paper) 34%, transparent);
+        display: grid;
+        gap: 34px;
+        grid-template-columns: 0.45fr 2.5fr auto;
+        margin: 0 auto;
+        max-width: 1400px;
+        padding: 30px 0;
+    }
+
+    .b-publication-year {
+        color: var(--b-blue);
+        font-family: "prototype-ivy", serif;
+        font-size: 3.4rem;
+    }
+
+    .b-publication p {
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.07em;
+        margin: 0 0 8px;
+        text-transform: uppercase;
+    }
+
+    .b-publication h2 {
+        font-family: "prototype-ivy", serif;
+        font-size: clamp(1.35rem, 2vw, 1.85rem);
+        font-weight: 400;
+        line-height: 1.2;
+        margin: 0;
+        max-width: 50ch;
+    }
+
+    .b-publication > a {
+        border: 1px solid var(--b-paper);
+        display: grid;
+        height: 54px;
+        place-items: center;
+        width: 54px;
+    }
+
+    .b-publication svg {
+        fill: none;
+        height: 26px;
+        stroke: currentColor;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 1.5;
+        width: 26px;
+    }
+
+    /* Variant C — Signed Plate */
+    .variant-c {
+        --c-paper: #f5f4f6;
+        --c-ink: #16181a;
+        --c-line: #c9c7c4;
+        --c-seal: #dcdff2;
+        background: var(--c-paper);
+        color: var(--c-ink);
+        font-family: "prototype-proxima", sans-serif;
+        padding: 0 clamp(24px, 4vw, 68px) 120px;
+    }
+
+    .c-nav {
+        align-items: center;
+        border-bottom: 1px solid var(--c-line);
+        display: flex;
+        font-family: "Courier New", monospace;
+        font-size: 0.68rem;
+        font-weight: 700;
+        justify-content: space-between;
+        letter-spacing: 0.1em;
+        min-height: 72px;
+        text-transform: uppercase;
+    }
+
+    .c-nav a {
+        text-decoration: none;
+    }
+
+    .c-nav > div {
+        display: flex;
+        gap: 28px;
+    }
+
+    .c-hero {
+        display: grid;
+        gap: 0;
+        grid-template-columns: repeat(12, 1fr);
+        grid-template-rows: auto minmax(340px, 1fr);
+        margin: 0 auto;
+        max-width: 1400px;
+        min-height: 690px;
+        padding: 42px 0 30px;
+        position: relative;
+    }
+
+    .c-title {
+        border-bottom: 1px solid var(--c-line);
+        grid-column: 1 / 13;
+        padding-bottom: 24px;
+    }
+
+    .c-title h1 {
+        font-size: clamp(4rem, 8.5vw, 5.75rem);
+        font-weight: 400;
+        letter-spacing: -0.035em;
+        line-height: 0.9;
+        margin: 0;
+    }
+
+    .c-title p {
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.09em;
+        margin: 21px 0 0;
+        text-transform: uppercase;
+    }
+
+    .c-portrait {
+        align-self: start;
+        border-right: 1px solid var(--c-line);
+        grid-column: 1 / 5;
+        margin: 0;
+        min-height: 340px;
+        padding: 28px 38px 0 0;
+    }
+
+    .c-portrait img {
+        display: block;
+        filter: grayscale(1) contrast(1.08);
+        max-height: 280px;
+        object-fit: cover;
+        width: 100%;
+    }
+
+    .c-portrait figcaption,
+    .c-pub-type {
+        font-family: "Courier New", monospace;
+        font-size: 0.64rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        margin-top: 10px;
+        text-transform: uppercase;
+    }
+
+    .c-statement {
+        display: flex;
+        flex-direction: column;
+        grid-column: 5 / 10;
+        justify-content: center;
+        padding: 34px;
+    }
+
+    .c-statement p {
+        border-bottom: 1px solid var(--c-line);
+        font-size: clamp(1.3rem, 2vw, 1.9rem);
+        line-height: 1.18;
+        margin: 0;
+        padding: 18px 0;
+    }
+
+    .c-seal {
+        align-self: center;
+        aspect-ratio: 1;
+        background: var(--c-seal);
+        border-radius: 50%;
+        display: grid;
+        grid-column: 10 / 13;
+        justify-self: end;
+        max-width: 220px;
+        padding: 36px;
+        place-items: center;
+        text-align: center;
+        width: 90%;
+    }
+
+    .c-seal span {
+        font-family: "Courier New", monospace;
+        font-size: 0.65rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+    }
+
+    .c-seal strong {
+        font-size: 4rem;
+        font-weight: 400;
+        line-height: 1;
+    }
+
+    .registration {
+        height: 18px;
+        position: absolute;
+        width: 18px;
+    }
+
+    .registration::before,
+    .registration::after {
+        background: var(--c-ink);
+        content: "";
+        left: 50%;
+        position: absolute;
+        top: 50%;
+        transform: translate(-50%, -50%);
+    }
+
+    .registration::before { height: 1px; width: 18px; }
+    .registration::after { height: 18px; width: 1px; }
+    .c-reg-one { left: -9px; top: 31px; }
+    .c-reg-two { right: -9px; top: 31px; }
+
+    .c-publication {
+        border-top: 1px solid var(--c-ink);
+        margin: 0 auto;
+        max-width: 1400px;
+        padding: 30px 0 32px;
+        position: relative;
+    }
+
+    .c-pub-type {
+        margin: 0 0 18px;
+    }
+
+    .c-publication h2 {
+        font-size: clamp(1.7rem, 3.2vw, 3.25rem);
+        font-weight: 400;
+        letter-spacing: -0.025em;
+        line-height: 1.06;
+        margin: 0 0 32px;
+        max-width: 31ch;
+    }
+
+    .c-credits {
+        border-top: 1px solid var(--c-line);
+        display: grid;
+        font-family: "Courier New", monospace;
+        font-size: 0.68rem;
+        gap: 20px;
+        grid-template-columns: 1fr 1.4fr auto;
+        letter-spacing: 0.04em;
+        padding-top: 16px;
+        text-transform: uppercase;
+    }
+
+    .c-credits a {
+        font-weight: 700;
+        text-underline-offset: 5px;
+    }
+
+    .c-reg-three {
+        right: -9px;
+        top: -9px;
+    }
+
+    /* Variant D — Topographic Current */
+    .variant-d {
+        --d-paper: #f9f4f0;
+        --d-ink: #5d493e;
+        --d-olive: #70673d;
+        --d-apricot: #e5b693;
+        --d-clay: #cf8f73;
+        background: var(--d-paper);
+        color: var(--d-ink);
+        font-family: "prototype-proxima", sans-serif;
+        overflow: clip;
+        padding: 0 clamp(22px, 4vw, 68px);
+    }
+
+    .d-nav {
+        align-items: center;
+        border-bottom: 1px solid color-mix(in srgb, var(--d-ink) 30%, transparent);
+        display: flex;
+        font-size: 0.72rem;
+        font-weight: 700;
+        justify-content: space-between;
+        letter-spacing: 0.08em;
+        min-height: 72px;
+        position: relative;
+        text-transform: uppercase;
+        z-index: 4;
+    }
+
+    .d-nav a {
+        text-decoration: none;
+    }
+
+    .d-nav > div {
+        display: flex;
+        gap: 28px;
+    }
+
+    .d-hero {
+        margin: 0 auto;
+        max-width: 1400px;
+        min-height: calc(100vh - 72px);
+        position: relative;
+    }
+
+    .d-title {
+        left: 0;
+        position: absolute;
+        top: clamp(64px, 9vh, 110px);
+        z-index: 3;
+    }
+
+    .d-title h1 {
+        font-family: "prototype-ivy", serif;
+        font-size: clamp(4.4rem, 8vw, 5.75rem);
+        font-weight: 300;
+        letter-spacing: -0.035em;
+        line-height: 0.82;
+        margin: 0;
+    }
+
+    .d-title p {
+        font-size: 1rem;
+        line-height: 1.45;
+        margin: 30px 0 34px;
+        max-width: 24ch;
+    }
+
+    .d-title a {
+        border-bottom: 1px solid currentColor;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        padding-bottom: 7px;
+        text-decoration: none;
+        text-transform: uppercase;
+    }
+
+    .d-portrait {
+        margin: 0;
+        position: absolute;
+        right: 7%;
+        top: 9%;
+        width: 180px;
+        z-index: 3;
+    }
+
+    .d-portrait img {
+        border-radius: 50% 50% 46% 54% / 56% 44% 56% 44%;
+        display: block;
+        filter: saturate(0.8) sepia(0.08);
+        width: 100%;
+    }
+
+    .d-portrait figcaption {
+        font-size: 0.66rem;
+        font-weight: 700;
+        line-height: 1.35;
+        margin-top: 12px;
+        text-transform: uppercase;
+    }
+
+    .d-themes {
+        display: flex;
+        gap: 36px;
+        left: 35%;
+        position: absolute;
+        top: 33%;
+        width: 57%;
+        z-index: 3;
+    }
+
+    .d-themes span {
+        font-family: "prototype-ivy", serif;
+        font-size: clamp(1rem, 1.35vw, 1.3rem);
+        line-height: 1.15;
+        max-width: 14ch;
+    }
+
+    .d-current {
+        bottom: 0;
+        height: 58%;
+        left: 50%;
+        position: absolute;
+        transform: translateX(-50%);
+        width: 110vw;
+        z-index: 1;
+    }
+
+    .d-fill-one { fill: #f4e4d8; }
+    .d-fill-two { fill: #e5b693; opacity: 0.82; }
+    .d-line {
+        fill: none;
+        stroke: var(--d-olive);
+        stroke-width: 2;
+    }
+    .d-line-secondary {
+        opacity: 0.55;
+        stroke-dasharray: 6 8;
+    }
+
+    .d-publication {
+        align-items: end;
+        bottom: 7%;
+        color: #44362f;
+        display: grid;
+        gap: 26px;
+        grid-template-columns: 0.55fr 2fr auto;
+        left: 31%;
+        position: absolute;
+        width: 65%;
+        z-index: 3;
+    }
+
+    .d-publication p {
+        font-size: 0.67rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        margin: 0;
+        text-transform: uppercase;
+    }
+
+    .d-publication h2 {
+        font-family: "prototype-ivy", serif;
+        font-size: clamp(1.35rem, 2.1vw, 2rem);
+        font-weight: 300;
+        line-height: 1.12;
+        margin: 0;
+        max-width: 38ch;
+    }
+
+    .d-publication a {
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-underline-offset: 6px;
+        text-transform: uppercase;
+    }
+
+    /* Variant E — Research Horizon */
+    .variant-e {
+        --e-paper: #faf6f2;
+        --e-ink: #6d5649;
+        --e-apricot: #f4e4d8;
+        --e-orange: #e5b693;
+        --e-olive: #70673d;
+        background: var(--e-paper);
+        color: var(--e-ink);
+        font-family: "prototype-proxima", sans-serif;
+        overflow: clip;
+        padding: 0 clamp(22px, 4vw, 68px);
+    }
+
+    .e-nav {
+        align-items: center;
+        display: flex;
+        font-size: 0.7rem;
+        font-weight: 700;
+        justify-content: space-between;
+        letter-spacing: 0.08em;
+        min-height: 72px;
+        position: relative;
+        text-transform: uppercase;
+        z-index: 4;
+    }
+
+    .e-nav a {
+        text-decoration: none;
+    }
+
+    .e-nav > div {
+        display: flex;
+        gap: 28px;
+    }
+
+    .e-hero {
+        margin: 0 auto;
+        max-width: 1400px;
+        min-height: calc(100vh - 72px);
+        position: relative;
+    }
+
+    .e-title {
+        left: 0;
+        position: absolute;
+        right: 0;
+        text-align: center;
+        top: clamp(46px, 8vh, 96px);
+        z-index: 3;
+    }
+
+    .e-title h1 {
+        font-family: "prototype-ivy", serif;
+        font-size: clamp(4.5rem, 9vw, 5.75rem);
+        font-weight: 300;
+        letter-spacing: -0.035em;
+        line-height: 0.9;
+        margin: 0;
+    }
+
+    .e-title p {
+        color: var(--e-olive);
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        margin: 23px 0 0;
+        text-transform: uppercase;
+    }
+
+    .e-research {
+        left: 0;
+        position: absolute;
+        top: 42%;
+        z-index: 3;
+    }
+
+    .e-research p {
+        font-family: "prototype-ivy", serif;
+        font-size: clamp(1.15rem, 1.6vw, 1.5rem);
+        line-height: 1.24;
+        margin: 0 0 8px;
+    }
+
+    .e-portrait {
+        margin: 0;
+        position: absolute;
+        right: 8%;
+        top: 34%;
+        width: 150px;
+        z-index: 3;
+    }
+
+    .e-portrait img {
+        border-radius: 50%;
+        display: block;
+        filter: saturate(0.75) sepia(0.1);
+        width: 100%;
+    }
+
+    .e-horizon {
+        bottom: 0;
+        height: 54%;
+        left: 50%;
+        position: absolute;
+        transform: translateX(-50%);
+        width: 110vw;
+        z-index: 1;
+    }
+
+    .e-wave-back { fill: var(--e-apricot); }
+    .e-wave-front { fill: var(--e-orange); }
+
+    .e-publication {
+        align-items: center;
+        bottom: 6%;
+        color: #533f32;
+        display: grid;
+        gap: 34px;
+        grid-template-columns: 0.42fr 2.4fr auto;
+        left: 6%;
+        position: absolute;
+        right: 6%;
+        z-index: 3;
+    }
+
+    .e-publication > div span {
+        font-family: "prototype-ivy", serif;
+        font-size: 2.8rem;
+    }
+
+    .e-publication > div p {
+        font-size: 0.65rem;
+        font-weight: 700;
+        letter-spacing: 0.07em;
+        margin: 4px 0 0;
+        text-transform: uppercase;
+    }
+
+    .e-publication h2 {
+        font-family: "prototype-ivy", serif;
+        font-size: clamp(1.45rem, 2.2vw, 2.05rem);
+        font-weight: 300;
+        line-height: 1.12;
+        margin: 0;
+        max-width: 42ch;
+    }
+
+    .e-publication > a {
+        border: 1px solid currentColor;
+        display: grid;
+        height: 52px;
+        place-items: center;
+        width: 52px;
+    }
+
+    .e-publication > a svg {
+        fill: none;
+        height: 25px;
+        stroke: currentColor;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 1.5;
+        width: 25px;
+    }
+
+    /* Variant F — Currents in Depth */
+    .variant-f {
+        --f-paper: #faf6f2;
+        --f-ink: #57463d;
+        --f-olive: #777044;
+        --f-olive-dark: #585530;
+        --f-apricot: #e7b996;
+        --f-blush: #f1ddd0;
+        background: var(--f-paper);
+        color: var(--f-ink);
+        font-family: "prototype-proxima", sans-serif;
+        overflow-x: clip;
+    }
+
+    .f-nav {
+        align-items: center;
+        backdrop-filter: blur(14px);
+        background: color-mix(in srgb, var(--f-paper) 88%, transparent);
+        border-bottom: 1px solid color-mix(in srgb, var(--f-ink) 24%, transparent);
+        display: grid;
+        font-size: 0.68rem;
+        font-weight: 700;
+        grid-template-columns: 1fr auto 1fr;
+        left: 0;
+        letter-spacing: 0.08em;
+        min-height: 68px;
+        padding: 0 clamp(22px, 4vw, 68px);
+        position: sticky;
+        right: 0;
+        text-transform: uppercase;
+        top: 0;
+        z-index: 20;
+    }
+
+    .f-nav a { text-decoration: none; }
+    .f-nav > div { display: flex; gap: 28px; }
+    .f-nav > span { justify-self: end; }
+    .f-brand { font-size: 0.76rem; }
+
+    .f-hero {
+        min-height: calc(100svh - 68px);
+        overflow: hidden;
+        padding: clamp(72px, 10vh, 120px) clamp(22px, 4vw, 68px) 0;
+        position: relative;
+    }
+
+    .f-hero-copy {
+        margin: 0 auto;
+        max-width: 1400px;
+        position: relative;
+        z-index: 3;
+    }
+
+    .f-kicker {
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        margin: 0 0 24px;
+        text-transform: uppercase;
+    }
+
+    .f-hero h1 {
+        font-family: "prototype-ivy", serif;
+        font-size: clamp(5rem, 11vw, 10.5rem);
+        font-weight: 300;
+        letter-spacing: -0.045em;
+        line-height: 0.76;
+        margin: 0;
+    }
+
+    .f-hero-copy > a {
+        border-bottom: 1px solid currentColor;
+        display: inline-flex;
+        font-size: 0.72rem;
+        font-weight: 700;
+        gap: 32px;
+        letter-spacing: 0.07em;
+        margin-top: 54px;
+        padding-bottom: 8px;
+        text-decoration: none;
+        text-transform: uppercase;
+    }
+
+    .f-portrait {
+        margin: 0;
+        position: absolute;
+        right: clamp(42px, 10vw, 160px);
+        top: 20%;
+        width: clamp(150px, 14vw, 215px);
+        z-index: 4;
+    }
+
+    .f-portrait img {
+        border-radius: 51% 49% 43% 57% / 57% 45% 55% 43%;
+        display: block;
+        filter: saturate(0.78) sepia(0.08);
+        width: 100%;
+    }
+
+    .f-portrait figcaption {
+        font-size: 0.64rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        line-height: 1.4;
+        margin-top: 14px;
+        text-transform: uppercase;
+    }
+
+    .f-hero-current {
+        bottom: -1px;
+        height: 53%;
+        left: 50%;
+        position: absolute;
+        transform: translateX(-50%);
+        width: 110vw;
+        z-index: 1;
+    }
+
+    .f-current-back { fill: var(--f-blush); }
+    .f-current-front { fill: var(--f-apricot); }
+    .f-current-line { fill: none; stroke: var(--f-olive); stroke-width: 2; }
+
+    .f-chapter {
+        min-height: 100svh;
+        overflow: hidden;
+        padding: clamp(100px, 13vh, 150px) clamp(22px, 6vw, 92px);
+        position: relative;
+    }
+
+    .f-chapter-heading {
+        display: grid;
+        gap: clamp(38px, 7vw, 110px);
+        grid-template-columns: auto 1fr;
+        margin: 0 auto;
+        max-width: 1320px;
+    }
+
+    .f-chapter-heading > span {
+        font-family: "prototype-ivy", serif;
+        font-size: clamp(2rem, 3vw, 3.4rem);
+        line-height: 1;
+    }
+
+    .f-chapter-heading p,
+    .h-section-number {
+        font-size: 0.69rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        margin: 0 0 19px;
+        text-transform: uppercase;
+    }
+
+    .f-chapter-heading h2 {
+        font-family: "prototype-ivy", serif;
+        font-size: clamp(3.3rem, 7vw, 7.5rem);
+        font-weight: 300;
+        letter-spacing: -0.04em;
+        line-height: 0.92;
+        margin: 0;
+        max-width: 10ch;
+    }
+
+    .f-research { background: var(--f-blush); }
+
+    .f-theme-stream {
+        display: grid;
+        gap: clamp(22px, 4vw, 72px);
+        grid-template-columns: repeat(3, 1fr);
+        margin: clamp(100px, 17vh, 180px) auto 0;
+        max-width: 1200px;
+        position: relative;
+    }
+
+    .f-theme-stream article {
+        min-height: 180px;
+        position: relative;
+        z-index: 2;
+    }
+
+    .f-theme-stream article:nth-child(2) { transform: translateY(-70px); }
+    .f-theme-stream article:nth-child(3) { transform: translateY(18px); }
+
+    .f-theme-stream span {
+        font-size: 0.64rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+    }
+
+    .f-theme-stream h3 {
+        font-family: "prototype-ivy", serif;
+        font-size: clamp(1.5rem, 2.4vw, 2.4rem);
+        font-weight: 300;
+        line-height: 1.05;
+        margin: 16px 0 0;
+        max-width: 12ch;
+    }
+
+    .f-theme-stream svg {
+        height: 260px;
+        left: 0;
+        overflow: visible;
+        position: absolute;
+        top: -32px;
+        width: 100%;
+        z-index: 1;
+    }
+
+    .f-theme-stream svg path {
+        fill: none;
+        opacity: 0.72;
+        stroke: var(--f-olive);
+        stroke-dasharray: 8 9;
+        stroke-width: 1.5;
+    }
+
+    .f-methods {
+        border-top: 1px solid color-mix(in srgb, var(--f-ink) 35%, transparent);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        margin: 70px auto 0;
+        max-width: 1200px;
+        padding-top: 22px;
+        text-transform: uppercase;
+    }
+
+    .f-work {
+        background: var(--f-olive-dark);
+        color: #f8efe7;
+    }
+
+    .f-work .f-chapter-heading h2 { max-width: 12ch; }
+
+    .f-work-index {
+        border-bottom: 1px solid color-mix(in srgb, #f8efe7 45%, transparent);
+        border-top: 1px solid color-mix(in srgb, #f8efe7 45%, transparent);
+        display: grid;
+        gap: 24px;
+        grid-template-columns: 1fr auto 1fr;
+        margin: clamp(100px, 14vh, 160px) auto 0;
+        max-width: 1180px;
+        padding: 28px 0;
+    }
+
+    .f-work-index p {
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.07em;
+        margin: 0;
+        text-transform: uppercase;
+    }
+
+    .f-work-index p:last-child { text-align: right; }
+
+    .f-work-index strong {
+        font-family: "prototype-ivy", serif;
+        font-size: 3.4rem;
+        font-weight: 300;
+        line-height: 0.7;
+    }
+
+    .f-orbit {
+        aspect-ratio: 1;
+        border: 1px solid color-mix(in srgb, #f8efe7 40%, transparent);
+        border-radius: 50%;
+        display: grid;
+        left: 68%;
+        place-items: center;
+        position: absolute;
+        top: 15%;
+        width: clamp(230px, 29vw, 440px);
+    }
+
+    .f-orbit::before,
+    .f-orbit::after {
+        border: 1px dashed color-mix(in srgb, #f8efe7 30%, transparent);
+        border-radius: 50%;
+        content: "";
+        inset: 13%;
+        position: absolute;
+    }
+
+    .f-orbit::after { inset: 31%; }
+
+    .f-orbit span {
+        font-family: "prototype-ivy", serif;
+        font-size: clamp(0.95rem, 1.4vw, 1.3rem);
+        position: absolute;
+    }
+
+    .f-orbit span:nth-child(1) { top: 11%; }
+    .f-orbit span:nth-child(2) { bottom: 13%; left: 2%; }
+    .f-orbit span:nth-child(3) { bottom: 17%; right: 5%; }
+
+    .f-publications { background: var(--f-paper); }
+
+    .f-featured-publication {
+        align-items: end;
+        border-bottom: 1px solid var(--f-ink);
+        border-top: 1px solid var(--f-ink);
+        display: grid;
+        gap: clamp(28px, 5vw, 80px);
+        grid-template-columns: auto 1fr auto;
+        margin: clamp(90px, 13vh, 140px) auto 0;
+        max-width: 1200px;
+        padding: 36px 0;
+    }
+
+    .f-pub-year {
+        font-family: "prototype-ivy", serif;
+        font-size: clamp(3rem, 5vw, 5.6rem);
+        line-height: 0.8;
+    }
+
+    .f-featured-publication p {
+        font-size: 0.67rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        margin: 0;
+        text-transform: uppercase;
+    }
+
+    .f-featured-publication h3 {
+        font-family: "prototype-ivy", serif;
+        font-size: clamp(1.5rem, 2.7vw, 2.65rem);
+        font-weight: 300;
+        line-height: 1.08;
+        margin: 18px 0 20px;
+        max-width: 32ch;
+    }
+
+    .f-featured-publication > a {
+        font-size: 0.7rem;
+        font-weight: 700;
+        text-underline-offset: 6px;
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
+
+    .f-output-counts {
+        display: grid;
+        gap: 40px;
+        grid-template-columns: repeat(3, 1fr);
+        margin: 72px auto 0;
+        max-width: 1200px;
+    }
+
+    .f-output-counts p { margin: 0; }
+    .f-output-counts strong { display: block; font-family: "prototype-ivy", serif; font-size: 3rem; font-weight: 300; }
+    .f-output-counts span { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; }
+
+    .f-teaching {
+        background: var(--f-apricot);
+        display: flex;
+        flex-direction: column;
+    }
+
+    .f-teaching .f-chapter-heading { margin: 0; width: 100%; }
+    .f-teaching .f-chapter-heading h2 { max-width: 12ch; }
+
+    .f-course-list {
+        counter-reset: courses;
+        list-style: none;
+        margin: 80px 0 100px auto;
+        max-width: 720px;
+        padding: 0;
+        width: 58%;
+    }
+
+    .f-course-list li {
+        align-items: baseline;
+        border-bottom: 1px solid color-mix(in srgb, var(--f-ink) 38%, transparent);
+        counter-increment: courses;
+        display: grid;
+        font-family: "prototype-ivy", serif;
+        font-size: clamp(1.4rem, 2.5vw, 2.4rem);
+        gap: 24px;
+        grid-template-columns: auto 1fr;
+        padding: 19px 0;
+    }
+
+    .f-course-list li::before {
+        content: "0" counter(courses);
+        font-family: "prototype-proxima", sans-serif;
+        font-size: 0.64rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+    }
+
+    .f-footer {
+        align-items: end;
+        border-top: 1px solid var(--f-ink);
+        display: flex;
+        justify-content: space-between;
+        margin-top: auto;
+        padding-top: 28px;
+    }
+
+    .f-footer p { font-family: "prototype-ivy", serif; font-size: clamp(1.5rem, 2.3vw, 2.3rem); margin: 0; }
+    .f-footer div { display: flex; font-size: 0.69rem; font-weight: 700; gap: 24px; letter-spacing: 0.07em; text-transform: uppercase; }
+    .f-footer a { text-underline-offset: 5px; }
+
+    /* Variant G — Horizon Chapters */
+    .variant-g {
+        --g-paper: #fbf7f2;
+        --g-ink: #684f42;
+        --g-olive: #726c41;
+        --g-apricot: #e7b894;
+        --g-blush: #f1ded2;
+        background: var(--g-paper);
+        color: var(--g-ink);
+        font-family: "prototype-proxima", sans-serif;
+        overflow-x: clip;
+    }
+
+    .g-nav {
+        align-items: center;
+        backdrop-filter: blur(12px);
+        background: color-mix(in srgb, var(--g-paper) 80%, transparent);
+        display: flex;
+        font-size: 0.68rem;
+        font-weight: 700;
+        justify-content: space-between;
+        left: 0;
+        letter-spacing: 0.08em;
+        min-height: 64px;
+        padding: 0 clamp(22px, 4vw, 68px);
+        position: fixed;
+        right: 0;
+        text-transform: uppercase;
+        top: 0;
+        z-index: 20;
+    }
+
+    .g-nav a { text-decoration: none; }
+    .g-nav > a { font-family: "prototype-ivy", serif; font-size: 1.15rem; }
+    .g-nav > div { display: flex; gap: 28px; }
+
+    .g-panel {
+        min-height: 100svh;
+        overflow: hidden;
+        padding: clamp(110px, 14vh, 160px) clamp(24px, 6vw, 92px) 100px;
+        position: relative;
+    }
+
+    .g-opening { background: var(--g-paper); display: grid; place-items: start center; }
+
+    .g-opening-title {
+        position: relative;
+        text-align: center;
+        z-index: 3;
+    }
+
+    .g-opening-title p,
+    .g-opening-title span,
+    .g-panel > header > span {
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+    }
+
+    .g-opening-title h1 {
+        font-family: "prototype-ivy", serif;
+        font-size: clamp(5rem, 10vw, 10.5rem);
+        font-weight: 300;
+        letter-spacing: -0.05em;
+        line-height: 0.86;
+        margin: 24px 0 21px;
+    }
+
+    .g-portrait {
+        bottom: 20%;
+        margin: 0;
+        position: absolute;
+        right: 12%;
+        width: clamp(125px, 13vw, 190px);
+        z-index: 4;
+    }
+
+    .g-portrait img { border-radius: 50%; display: block; filter: saturate(0.74) sepia(0.11); width: 100%; }
+
+    .g-scroll-cue {
+        bottom: 10%;
+        font-size: 0.67rem;
+        font-weight: 700;
+        left: 8%;
+        letter-spacing: 0.08em;
+        position: absolute;
+        text-decoration: none;
+        text-transform: uppercase;
+        z-index: 4;
+    }
+
+    .g-wave {
+        bottom: -1px;
+        height: 47%;
+        left: 50%;
+        position: absolute;
+        transform: translateX(-50%);
+        width: 110vw;
+        z-index: 1;
+    }
+
+    .g-wave-opening path { fill: var(--g-blush); }
+
+    .g-panel > header {
+        margin: 0 auto;
+        max-width: 1200px;
+        position: relative;
+        text-align: center;
+        z-index: 4;
+    }
+
+    .g-panel > header h2 {
+        font-family: "prototype-ivy", serif;
+        font-size: clamp(3.8rem, 8vw, 8.5rem);
+        font-weight: 300;
+        letter-spacing: -0.045em;
+        line-height: 0.88;
+        margin: 24px auto 0;
+        max-width: 12ch;
+    }
+
+    .g-research { background: var(--g-blush); }
+
+    .g-theme-horizon {
+        display: grid;
+        gap: 44px;
+        grid-template-columns: repeat(3, 1fr);
+        margin: clamp(80px, 13vh, 130px) auto 0;
+        max-width: 1180px;
+        position: relative;
+        z-index: 3;
+    }
+
+    .g-theme-horizon article { border-top: 1px solid var(--g-ink); padding-top: 18px; }
+    .g-theme-horizon span { font-size: 0.64rem; font-weight: 700; letter-spacing: 0.08em; }
+    .g-theme-horizon h3 { font-family: "prototype-ivy", serif; font-size: clamp(1.4rem, 2.3vw, 2.3rem); font-weight: 300; line-height: 1.08; margin: 34px 0 0; max-width: 14ch; }
+    .g-method-line { bottom: 8%; font-size: 0.67rem; font-weight: 700; left: 8%; letter-spacing: 0.06em; margin: 0; max-width: 47ch; position: absolute; text-transform: uppercase; z-index: 3; }
+    .g-wave-research path { fill: var(--g-apricot); }
+
+    .g-publications { background: var(--g-apricot); }
+    .g-publications > header { text-align: left; }
+    .g-publications > header h2 { margin-left: 0; max-width: 10ch; }
+
+    .g-publication {
+        align-items: end;
+        border-bottom: 1px solid var(--g-ink);
+        border-top: 1px solid var(--g-ink);
+        display: grid;
+        gap: 44px;
+        grid-template-columns: 0.5fr 2fr auto;
+        margin: clamp(65px, 9vh, 100px) auto 0;
+        max-width: 1180px;
+        padding: 27px 0;
+        position: relative;
+        z-index: 4;
+    }
+
+    .g-publication > div { display: flex; flex-direction: column; gap: 8px; }
+    .g-publication span { font-size: 0.64rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; }
+    .g-publication strong { font-family: "prototype-ivy", serif; font-size: 2.8rem; font-weight: 300; }
+    .g-publication h3 { font-family: "prototype-ivy", serif; font-size: clamp(1.4rem, 2.4vw, 2.4rem); font-weight: 300; line-height: 1.08; margin: 0; max-width: 35ch; }
+    .g-publication a { font-size: 0.67rem; font-weight: 700; text-underline-offset: 6px; text-transform: uppercase; white-space: nowrap; }
+
+    .g-current-work {
+        align-items: baseline;
+        display: grid;
+        gap: 30px;
+        grid-template-columns: auto 1fr auto;
+        margin: 40px auto 0;
+        max-width: 1180px;
+        position: relative;
+        z-index: 4;
+    }
+
+    .g-current-work span,
+    .g-current-work small { font-size: 0.64rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; }
+    .g-current-work p { font-family: "prototype-ivy", serif; font-size: clamp(1.3rem, 2vw, 2rem); margin: 0; }
+    .g-wave-publications path { fill: var(--g-olive); }
+    .g-publications .g-wave { height: 30%; }
+    .g-current-work { color: #fbf4ed; }
+
+    .g-teaching { background: var(--g-olive); color: #fbf4ed; padding-bottom: 0; }
+
+    .g-teaching-grid {
+        display: grid;
+        gap: 0 48px;
+        grid-template-columns: 1fr 1fr;
+        margin: clamp(80px, 12vh, 130px) auto;
+        max-width: 1000px;
+    }
+
+    .g-teaching-grid p {
+        border-bottom: 1px solid color-mix(in srgb, #fbf4ed 46%, transparent);
+        font-family: "prototype-ivy", serif;
+        font-size: clamp(1.35rem, 2.2vw, 2.2rem);
+        margin: 0;
+        padding: 20px 0;
+    }
+
+    .g-footer {
+        align-items: end;
+        background: #4f4b2c;
+        display: flex;
+        justify-content: space-between;
+        margin: auto calc(clamp(24px, 6vw, 92px) * -1) 0;
+        min-height: 280px;
+        padding: 70px clamp(24px, 6vw, 92px);
+    }
+
+    .g-footer h2 { font-family: "prototype-ivy", serif; font-size: clamp(2.5rem, 5vw, 5rem); font-weight: 300; line-height: 0.95; margin: 0; max-width: 9ch; }
+    .g-footer div { display: flex; font-size: 0.68rem; font-weight: 700; gap: 24px; letter-spacing: 0.07em; text-transform: uppercase; }
+    .g-footer a { text-underline-offset: 6px; }
+
+    /* Variant H — Tidal Index */
+    .variant-h {
+        --h-paper: #faf6f2;
+        --h-ink: #55443b;
+        --h-olive: #747044;
+        --h-apricot: #e4b48f;
+        --h-blush: #f2dfd3;
+        background: var(--h-paper);
+        color: var(--h-ink);
+        font-family: "prototype-proxima", sans-serif;
+        overflow-x: clip;
+    }
+
+    .h-nav {
+        align-items: center;
+        background: var(--h-paper);
+        border-bottom: 1px solid color-mix(in srgb, var(--h-ink) 25%, transparent);
+        display: grid;
+        font-size: 0.68rem;
+        font-weight: 700;
+        grid-template-columns: 1fr auto 1fr;
+        letter-spacing: 0.08em;
+        min-height: 68px;
+        padding: 0 clamp(22px, 4vw, 68px);
+        position: sticky;
+        text-transform: uppercase;
+        top: 0;
+        z-index: 20;
+    }
+
+    .h-nav a { text-decoration: none; }
+    .h-nav > div { display: flex; gap: 28px; }
+    .h-nav > span { justify-self: end; }
+
+    .h-hero {
+        min-height: calc(100svh - 68px);
+        overflow: hidden;
+        padding: clamp(65px, 9vh, 110px) clamp(24px, 6vw, 92px);
+        position: relative;
+    }
+
+    .h-hero-title { position: relative; z-index: 4; }
+    .h-hero-title p { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; margin: 0 0 26px; text-transform: uppercase; }
+    .h-hero-title h1 { font-family: "prototype-ivy", serif; font-size: clamp(5.1rem, 10vw, 10rem); font-weight: 300; letter-spacing: -0.05em; line-height: 0.77; margin: 0; }
+
+    .h-portrait {
+        margin: 0;
+        position: absolute;
+        right: 11%;
+        top: 14%;
+        width: clamp(150px, 15vw, 225px);
+        z-index: 5;
+    }
+
+    .h-portrait img { border-radius: 50% 50% 46% 54% / 57% 44% 56% 43%; display: block; filter: saturate(0.77) sepia(0.08); width: 100%; }
+
+    .h-hero-index {
+        bottom: 10%;
+        display: flex;
+        font-size: 0.67rem;
+        font-weight: 700;
+        gap: clamp(28px, 5vw, 78px);
+        left: 34%;
+        letter-spacing: 0.06em;
+        position: absolute;
+        text-transform: uppercase;
+        z-index: 4;
+    }
+
+    .h-tide {
+        bottom: -1px;
+        height: 55%;
+        left: 50%;
+        position: absolute;
+        transform: translateX(-50%);
+        width: 110vw;
+        z-index: 1;
+    }
+
+    .h-tide path:first-child { fill: var(--h-blush); }
+    .h-tide path:last-child { fill: none; stroke: var(--h-olive); stroke-width: 2; }
+
+    .h-body {
+        align-items: start;
+        display: grid;
+        grid-template-columns: minmax(210px, 24vw) 1fr;
+        margin: 0 auto;
+        max-width: 1600px;
+    }
+
+    .h-index {
+        align-self: start;
+        border-right: 1px solid color-mix(in srgb, var(--h-ink) 24%, transparent);
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        min-height: calc(100vh - 68px);
+        padding: 70px clamp(24px, 4vw, 60px);
+        position: sticky;
+        top: 68px;
+    }
+
+    .h-index p { font-family: "prototype-ivy", serif; font-size: 1.65rem; line-height: 1.05; margin: 0 0 38px; max-width: 8ch; }
+    .h-index a { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em; text-decoration: none; text-transform: uppercase; }
+    .h-index a span { display: inline-block; font-family: "prototype-ivy", serif; font-size: 1rem; font-weight: 300; margin-right: 13px; }
+
+    .h-stream { min-width: 0; }
+
+    .h-section {
+        border-bottom: 1px solid color-mix(in srgb, var(--h-ink) 25%, transparent);
+        min-height: 100svh;
+        padding: clamp(90px, 13vh, 150px) clamp(30px, 7vw, 110px);
+        position: relative;
+    }
+
+    .h-section > h2 {
+        font-family: "prototype-ivy", serif;
+        font-size: clamp(3.3rem, 6.6vw, 7rem);
+        font-weight: 300;
+        letter-spacing: -0.04em;
+        line-height: 0.93;
+        margin: 0;
+        max-width: 11ch;
+    }
+
+    .h-about { background: var(--h-paper); }
+    .h-about-copy { display: grid; gap: 34px; grid-template-columns: 1fr 1fr; margin: 100px 0 0 auto; max-width: 720px; }
+    .h-about-copy p { font-family: "prototype-ivy", serif; font-size: clamp(1.2rem, 1.8vw, 1.65rem); line-height: 1.3; margin: 0; }
+
+    .h-research { background: var(--h-olive); color: #fbf5ef; overflow: hidden; }
+    .h-research > h2 { max-width: 12ch; position: relative; z-index: 2; }
+    .h-research-row { border-top: 1px solid color-mix(in srgb, #fbf5ef 48%, transparent); display: flex; font-size: 0.67rem; font-weight: 700; justify-content: space-between; letter-spacing: 0.07em; margin-top: 100px; padding-top: 19px; position: relative; text-transform: uppercase; z-index: 2; }
+    .h-research svg { bottom: 0; height: 45%; left: 0; position: absolute; width: 110%; }
+    .h-research svg path { fill: none; opacity: 0.68; stroke: #fbf5ef; stroke-dasharray: 8 9; stroke-width: 1.5; }
+
+    .h-publications { background: var(--h-blush); }
+    .h-publications article { display: grid; gap: clamp(25px, 4vw, 65px); grid-template-columns: auto 1fr auto; margin-top: 80px; }
+    .h-publications article > div span { font-family: "prototype-ivy", serif; font-size: clamp(2.8rem, 5vw, 5.2rem); }
+    .h-publications article > div p { font-size: 0.64rem; font-weight: 700; letter-spacing: 0.07em; margin: 8px 0 0; text-transform: uppercase; }
+    .h-publications article h2 { font-family: "prototype-ivy", serif; font-size: clamp(1.7rem, 3vw, 3rem); font-weight: 300; line-height: 1.08; margin: 0; max-width: 30ch; }
+    .h-publications article > a { align-self: end; font-size: 0.68rem; font-weight: 700; text-underline-offset: 6px; text-transform: uppercase; white-space: nowrap; }
+    .h-counts { border-top: 1px solid color-mix(in srgb, var(--h-ink) 35%, transparent); display: flex; font-size: 0.66rem; font-weight: 700; gap: 36px; justify-content: flex-end; letter-spacing: 0.06em; margin-top: 110px; padding-top: 18px; text-transform: uppercase; }
+
+    .h-teaching { background: var(--h-apricot); }
+    .h-teaching > h2 { max-width: 13ch; }
+    .h-teaching ol { counter-reset: h-courses; list-style: none; margin: 80px 0 0 auto; max-width: 700px; padding: 0; }
+    .h-teaching li { border-bottom: 1px solid color-mix(in srgb, var(--h-ink) 38%, transparent); counter-increment: h-courses; font-family: "prototype-ivy", serif; font-size: clamp(1.3rem, 2.2vw, 2.2rem); padding: 17px 0; }
+    .h-teaching li::before { content: "0" counter(h-courses); display: inline-block; font-family: "prototype-proxima", sans-serif; font-size: 0.62rem; font-weight: 700; margin-right: 24px; }
+
+    .h-footer { background: #504a2f; color: #fff8f1; min-height: 62vh; padding: clamp(90px, 13vh, 150px) clamp(30px, 7vw, 110px); }
+    .h-footer h2 { font-family: "prototype-ivy", serif; font-size: clamp(3.5rem, 7vw, 7.5rem); font-weight: 300; letter-spacing: -0.04em; line-height: 0.9; margin: 0; max-width: 9ch; }
+    .h-footer div { border-top: 1px solid color-mix(in srgb, #fff8f1 45%, transparent); display: flex; font-size: 0.68rem; font-weight: 700; gap: 28px; justify-content: flex-end; letter-spacing: 0.07em; margin-top: 100px; padding-top: 22px; text-transform: uppercase; }
+    .h-footer a { text-underline-offset: 6px; }
+
+    /* Variant I — Opening Current */
+    .variant-i {
+        --i-paper: #faf6f2;
+        --i-beige: #f2e5d8;
+        --i-ink: #55443b;
+        --i-olive: #747044;
+        --h-paper: var(--i-paper);
+        --h-ink: var(--i-ink);
+        --h-olive: var(--i-olive);
+        --h-apricot: #e4b48f;
+        --h-blush: #f2dfd3;
+        background: var(--i-paper);
+        color: var(--i-ink);
+        font-family: "prototype-proxima", sans-serif;
+        overflow-x: clip;
+    }
+
+    .i-nav {
+        align-items: center;
+        backdrop-filter: blur(12px);
+        background: color-mix(in srgb, var(--i-paper) 90%, transparent);
+        border-bottom: 1px solid color-mix(in srgb, var(--i-ink) 22%, transparent);
+        display: grid;
+        font-size: 0.68rem;
+        font-weight: 700;
+        grid-template-columns: 1fr auto 1fr;
+        letter-spacing: 0.08em;
+        min-height: 68px;
+        padding: 0 clamp(22px, 4vw, 68px);
+        position: sticky;
+        text-transform: uppercase;
+        top: 0;
+        z-index: 20;
+    }
+
+    .i-nav a { text-decoration: none; }
+    .i-nav > div { display: flex; gap: 28px; }
+    .i-nav > span { justify-self: end; }
+
+    .i-menu-toggle {
+        display: none;
+    }
+
+    .i-nav-signature {
+        justify-self: start;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 320ms ease, visibility 0s linear 320ms;
+        visibility: hidden;
+    }
+
+    .i-nav.is-past-hero .i-nav-signature {
+        opacity: 1;
+        pointer-events: auto;
+        transition: opacity 320ms ease;
+        visibility: visible;
+    }
+
+    .i-hero {
+        background: var(--i-paper);
+        min-height: calc(100svh - 68px);
+        overflow: hidden;
+        padding: clamp(62px, 9vh, 108px) clamp(24px, 6vw, 92px) 0;
+        position: relative;
+    }
+
+    .i-hero-copy {
+        margin: 0 auto;
+        max-width: 1400px;
+        position: relative;
+        z-index: 3;
+    }
+
+    .i-role {
+        color: var(--i-olive);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.09em;
+        margin: 0 0 28px;
+        text-transform: uppercase;
+    }
+
+    .i-hero h1 {
+        font-family: "prototype-ivy", serif;
+        font-size: clamp(5.3rem, 10.5vw, 10.4rem);
+        font-weight: 300;
+        letter-spacing: -0.045em;
+        line-height: 0.88;
+        margin: 0;
+    }
+
+    .i-hero h1 span { display: block; }
+
+    .i-hero-copy > a {
+        border-bottom: 1px solid currentColor;
+        display: inline-flex;
+        font-size: 0.69rem;
+        font-weight: 700;
+        gap: 32px;
+        letter-spacing: 0.08em;
+        margin-top: clamp(36px, 6vh, 58px);
+        padding-bottom: 8px;
+        text-decoration: none;
+        text-transform: uppercase;
+    }
+
+    .i-wave {
+        --i-wave-shift: 0px;
+        bottom: -1px;
+        height: 44%;
+        left: 50%;
+        position: absolute;
+        transform: translateX(-50%) translateY(var(--i-wave-shift));
+        width: 100%;
+        z-index: 1;
+    }
+
+    .i-wave-fill { fill: var(--i-beige); }
+
+    .i-wave-line {
+        animation: i-trace 1500ms 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+        fill: none;
+        stroke: var(--i-olive);
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+        stroke-width: 2;
+        vector-effect: non-scaling-stroke;
+    }
+
+    @keyframes i-trace {
+        to { stroke-dashoffset: 0; }
+    }
+
+    .variant-i .i-about { background: var(--i-beige); }
+    .variant-i .i-index { background: var(--i-paper); }
+
+    .variant-i .h-section > h2[data-scroll-reveal] { transition-delay: 80ms; }
+    .variant-i .h-about-copy[data-scroll-reveal],
+    .variant-i .h-section ol[data-scroll-reveal],
+    .variant-i .h-footer div[data-scroll-reveal] { transition-delay: 150ms; }
+
+    .variant-i .h-research-row[data-scroll-reveal],
+    .variant-i .h-counts[data-scroll-reveal] {
+        clip-path: inset(0 100% 0 0);
+        transform: none;
+        transition: clip-path 850ms cubic-bezier(0.22, 1, 0.36, 1), opacity 600ms ease;
+    }
+
+    .variant-i .h-research-row[data-scroll-reveal].is-visible,
+    .variant-i .h-counts[data-scroll-reveal].is-visible {
+        clip-path: inset(0);
+        transform: none;
+    }
+
+    /* Prototype-only controls */
+    .prototype-switcher {
+        align-items: center;
+        background: #101114;
+        border: 1px solid #3a3c43;
+        border-radius: 999px;
+        bottom: 22px;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+        color: #fff;
+        display: flex;
+        font-family: "prototype-proxima", sans-serif;
+        gap: 4px;
+        left: 50%;
+        padding: 5px;
+        position: fixed;
+        transform: translateX(-50%);
+        z-index: 100;
+    }
+
+    .prototype-switcher button {
+        background: transparent;
+        border: 0;
+        border-radius: 999px;
+        color: inherit;
+        cursor: pointer;
+        display: grid;
+        height: 42px;
+        place-items: center;
+        width: 42px;
+    }
+
+    .prototype-switcher button:hover {
+        background: #30323a;
+    }
+
+    .prototype-switcher svg {
+        fill: none;
+        height: 20px;
+        stroke: currentColor;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 1.8;
+        width: 20px;
+    }
+
+    .prototype-switcher output {
+        font-size: 0.78rem;
+        font-weight: 700;
+        min-width: 188px;
+        padding: 0 10px;
+        text-align: center;
+    }
+
+    @media (max-width: 900px) {
+        .a-nav,
+        .b-nav > div,
+        .c-nav > div {
+            gap: 14px;
+        }
+
+        .a-hero,
+        .b-hero {
+            grid-template-columns: 1fr;
+        }
+
+        .a-hero {
+            padding-top: 72px;
+        }
+
+        .a-projector {
+            min-height: 540px;
+        }
+
+        .a-publication {
+            align-items: start;
+            grid-template-columns: 0.45fr 1.55fr;
+        }
+
+        .a-publication p,
+        .a-publication > a {
+            grid-column: 2;
+        }
+
+        .b-map {
+            min-height: 520px;
+        }
+
+        .c-hero {
+            grid-template-columns: repeat(6, 1fr);
+            grid-template-rows: auto auto auto;
+        }
+
+        .c-title { grid-column: 1 / 7; }
+        .c-portrait { grid-column: 1 / 3; }
+        .c-statement { grid-column: 3 / 7; }
+        .c-seal { grid-column: 5 / 7; grid-row: 3; margin-top: -120px; }
+
+        .f-nav > div,
+        .h-nav > div,
+        .i-nav > div {
+            gap: 14px;
+        }
+
+        .f-orbit {
+            opacity: 0.58;
+            right: -100px;
+            left: auto;
+        }
+
+        .g-theme-horizon {
+            gap: 24px;
+        }
+
+        .h-body {
+            grid-template-columns: 190px 1fr;
+        }
+
+        .h-index {
+            padding-left: 28px;
+            padding-right: 24px;
+        }
+
+        .h-about-copy,
+        .h-publications article {
+            grid-template-columns: 1fr;
+        }
+
+        .h-publications article > a {
+            justify-self: start;
+        }
+    }
+
+    @media (max-width: 640px) {
+        .variant-a,
+        .variant-b,
+        .variant-c,
+        .variant-d,
+        .variant-e {
+            padding-left: 18px;
+            padding-right: 18px;
+        }
+
+        .a-nav a:nth-of-type(2),
+        .a-nav a:nth-of-type(3),
+        .b-nav > div a:nth-of-type(2),
+        .c-nav > div a:first-child,
+        .c-nav > div a:nth-child(2) {
+            display: none;
+        }
+
+        .a-nav {
+            grid-template-columns: auto auto 1fr;
+        }
+
+        .a-identity h1 {
+            font-size: clamp(3.5rem, 18vw, 5rem);
+        }
+
+        .a-projector {
+            min-height: 470px;
+        }
+
+        .a-sheet {
+            min-height: 185px;
+            padding: 18px;
+            width: 56%;
+        }
+
+        .a-sheet-coral { right: 0; }
+        .a-sheet-moss { left: 10%; }
+        .a-portrait { width: 39%; }
+
+        .a-publication,
+        .b-publication,
+        .c-credits {
+            grid-template-columns: 1fr;
+        }
+
+        .a-publication p,
+        .a-publication > a {
+            grid-column: 1;
+        }
+
+        .b-nav .b-brand {
+            max-width: 12ch;
+        }
+
+        .b-nav > div a:first-child,
+        .b-nav > div a:nth-child(2) {
+            display: none;
+        }
+
+        .b-hero {
+            min-height: auto;
+            padding-top: 62px;
+        }
+
+        .b-copy h1 {
+            font-size: clamp(3rem, 14vw, 4.4rem);
+        }
+
+        .b-map {
+            aspect-ratio: 0.88;
+            min-height: 500px;
+        }
+
+        .b-map svg {
+            height: 82%;
+            transform: none;
+            width: 100%;
+        }
+
+        .b-map text {
+            font-size: 19px;
+        }
+
+        .b-portrait {
+            left: 26px;
+            width: 32%;
+        }
+
+        .b-publication-year {
+            font-size: 2.5rem;
+        }
+
+        .b-publication > a {
+            margin-top: 4px;
+        }
+
+        .c-hero {
+            display: block;
+            padding-top: 54px;
+        }
+
+        .c-title h1 {
+            font-size: clamp(3.4rem, 17vw, 4.9rem);
+        }
+
+        .c-portrait {
+            border-bottom: 1px solid var(--c-line);
+            border-right: 0;
+            padding: 28px 0;
+        }
+
+        .c-portrait img {
+            max-height: 360px;
+            width: 68%;
+        }
+
+        .c-statement {
+            padding: 22px 0;
+        }
+
+        .c-seal {
+            margin: 8px 0 28px auto;
+            width: 160px;
+        }
+
+        .c-publication h2 {
+            font-size: 2rem;
+        }
+
+        .d-nav > div a:nth-child(1),
+        .d-nav > div a:nth-child(2),
+        .e-nav > div a:nth-child(1),
+        .e-nav > div a:nth-child(2),
+        .e-nav > div a:nth-child(3) {
+            display: none;
+        }
+
+        .d-title {
+            top: 56px;
+        }
+
+        .d-title h1 {
+            font-size: clamp(4rem, 19vw, 5rem);
+        }
+
+        .d-portrait {
+            right: -8px;
+            top: 31%;
+            width: 118px;
+        }
+
+        .d-portrait figcaption {
+            display: none;
+        }
+
+        .d-themes {
+            flex-direction: column;
+            gap: 8px;
+            left: 6%;
+            top: 49%;
+            width: 65%;
+        }
+
+        .d-current {
+            height: 51%;
+            width: 150vw;
+        }
+
+        .d-publication {
+            bottom: 7%;
+            gap: 10px;
+            grid-template-columns: 1fr;
+            left: 6%;
+            width: 88%;
+        }
+
+        .d-publication h2 {
+            font-size: 1.2rem;
+            max-width: 27ch;
+        }
+
+        .d-publication a {
+            justify-self: start;
+        }
+
+        .e-title {
+            text-align: left;
+            top: 60px;
+        }
+
+        .e-title h1 {
+            font-size: clamp(4rem, 19vw, 5rem);
+            max-width: 6ch;
+        }
+
+        .e-title p {
+            line-height: 1.45;
+            max-width: 28ch;
+        }
+
+        .e-research {
+            top: 42%;
+        }
+
+        .e-research p {
+            font-size: 1.1rem;
+            max-width: 24ch;
+        }
+
+        .e-portrait {
+            right: -5px;
+            top: 42%;
+            width: 105px;
+        }
+
+        .e-horizon {
+            height: 47%;
+            width: 150vw;
+        }
+
+        .e-publication {
+            bottom: 6%;
+            gap: 9px;
+            grid-template-columns: 1fr auto;
+            left: 5%;
+            right: 5%;
+        }
+
+        .e-publication > div span {
+            font-size: 2rem;
+        }
+
+        .e-publication h2 {
+            font-size: 1.1rem;
+            grid-column: 1 / 3;
+            max-width: 28ch;
+        }
+
+        .e-publication > a {
+            grid-column: 2;
+            grid-row: 1;
+        }
+
+        .f-nav,
+        .h-nav {
+            grid-template-columns: 1fr auto;
+            padding-left: 18px;
+            padding-right: 18px;
+        }
+
+        .f-nav > div,
+        .h-nav > div {
+            display: none;
+        }
+
+        .f-nav > span,
+        .h-nav > span {
+            grid-column: 2;
+        }
+
+        .i-nav {
+            grid-template-columns: 1fr auto auto;
+            gap: 18px;
+            padding-left: 18px;
+            padding-right: 18px;
+        }
+
+        .i-menu-toggle {
+            background: transparent;
+            border: 0;
+            color: inherit;
+            cursor: pointer;
+            display: block;
+            font: inherit;
+            letter-spacing: inherit;
+            padding: 8px 0;
+            text-transform: uppercase;
+        }
+
+        .i-nav > .i-nav-links {
+            background: var(--i-paper);
+            border-bottom: 1px solid color-mix(in srgb, var(--i-ink) 22%, transparent);
+            display: none;
+            gap: 0;
+            grid-column: 1 / 4;
+            left: 0;
+            padding: 10px 18px 20px;
+            position: absolute;
+            right: 0;
+            top: 68px;
+        }
+
+        .i-nav > .i-nav-links.is-open {
+            display: grid;
+        }
+
+        .i-nav-links a {
+            border-bottom: 1px solid color-mix(in srgb, var(--i-ink) 20%, transparent);
+            padding: 14px 0;
+        }
+
+        .i-nav-links a:last-child {
+            border-bottom: 0;
+        }
+
+        .i-nav > div:not(.i-nav-links) {
+            display: none;
+        }
+
+        .i-nav > span {
+            grid-column: 3;
+        }
+
+        .i-hero {
+            min-height: calc(100svh - 68px);
+            padding: 56px 18px 0;
+        }
+
+        .i-role {
+            line-height: 1.45;
+            margin-bottom: 25px;
+            max-width: 30ch;
+        }
+
+        .i-hero h1 {
+            font-size: clamp(4.7rem, 23vw, 6.7rem);
+            line-height: 0.9;
+        }
+
+        .i-hero-copy > a {
+            margin-top: 38px;
+        }
+
+        .i-wave {
+            height: 46%;
+            width: 160vw;
+        }
+
+        .f-hero {
+            min-height: calc(100svh - 68px);
+            padding-left: 18px;
+            padding-right: 18px;
+            padding-top: 56px;
+        }
+
+        .f-hero h1 {
+            font-size: clamp(4.6rem, 23vw, 6.7rem);
+        }
+
+        .f-kicker {
+            line-height: 1.4;
+            max-width: 24ch;
+        }
+
+        .f-portrait {
+            right: 12px;
+            top: 38%;
+            width: 112px;
+        }
+
+        .f-portrait figcaption {
+            display: none;
+        }
+
+        .f-hero-current {
+            height: 46%;
+            width: 155vw;
+        }
+
+        .f-chapter {
+            min-height: auto;
+            padding: 90px 18px;
+        }
+
+        .f-chapter-heading {
+            gap: 20px;
+            grid-template-columns: auto 1fr;
+        }
+
+        .f-chapter-heading > span {
+            font-size: 1.65rem;
+        }
+
+        .f-chapter-heading h2 {
+            font-size: clamp(3rem, 15vw, 4.6rem);
+        }
+
+        .f-theme-stream {
+            gap: 34px;
+            grid-template-columns: 1fr;
+            margin-top: 90px;
+            padding-left: 13%;
+        }
+
+        .f-theme-stream article,
+        .f-theme-stream article:nth-child(2),
+        .f-theme-stream article:nth-child(3) {
+            min-height: 0;
+            transform: none;
+        }
+
+        .f-theme-stream h3 {
+            font-size: 1.8rem;
+        }
+
+        .f-theme-stream svg {
+            height: 110%;
+            left: -27%;
+            top: -5%;
+            transform: rotate(90deg);
+            width: 125%;
+        }
+
+        .f-methods {
+            line-height: 1.7;
+            margin-top: 80px;
+        }
+
+        .f-work {
+            min-height: 100svh;
+        }
+
+        .f-work-index {
+            gap: 16px;
+            grid-template-columns: 1fr auto;
+            margin-top: 110px;
+        }
+
+        .f-work-index p:last-child {
+            grid-column: 1 / 3;
+            text-align: left;
+        }
+
+        .f-orbit {
+            bottom: -52px;
+            left: auto;
+            right: -80px;
+            top: auto;
+            width: 260px;
+        }
+
+        .f-featured-publication {
+            align-items: start;
+            grid-template-columns: 1fr;
+            margin-top: 80px;
+        }
+
+        .f-pub-year {
+            font-size: 3.5rem;
+        }
+
+        .f-output-counts {
+            gap: 24px;
+            grid-template-columns: 1fr;
+        }
+
+        .f-course-list {
+            margin: 70px 0 90px;
+            width: 100%;
+        }
+
+        .f-course-list li {
+            font-size: 1.45rem;
+        }
+
+        .f-footer {
+            align-items: start;
+            flex-direction: column;
+            gap: 38px;
+        }
+
+        .f-footer div {
+            align-items: flex-start;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .g-nav {
+            padding-left: 18px;
+            padding-right: 18px;
+        }
+
+        .g-nav > div a {
+            display: none;
+        }
+
+        .g-nav > div span {
+            display: block;
+        }
+
+        .g-panel {
+            min-height: 100svh;
+            padding: 105px 18px 80px;
+        }
+
+        .g-opening-title {
+            text-align: left;
+        }
+
+        .g-opening-title h1 {
+            font-size: clamp(4.7rem, 23vw, 6.7rem);
+            max-width: 6ch;
+        }
+
+        .g-portrait {
+            bottom: 25%;
+            right: 8px;
+            width: 108px;
+        }
+
+        .g-scroll-cue {
+            bottom: 10%;
+            left: 18px;
+        }
+
+        .g-wave {
+            height: 40%;
+            width: 160vw;
+        }
+
+        .g-panel > header {
+            text-align: left;
+        }
+
+        .g-panel > header h2 {
+            font-size: clamp(3.3rem, 16vw, 4.8rem);
+            margin-left: 0;
+        }
+
+        .g-theme-horizon {
+            gap: 16px;
+            grid-template-columns: 1fr;
+            margin-top: 70px;
+        }
+
+        .g-theme-horizon article {
+            display: grid;
+            gap: 18px;
+            grid-template-columns: auto 1fr;
+        }
+
+        .g-theme-horizon h3 {
+            font-size: 1.45rem;
+            margin: 0;
+            max-width: 18ch;
+        }
+
+        .g-method-line {
+            bottom: 9%;
+            left: 18px;
+            max-width: 34ch;
+        }
+
+        .g-publications {
+            min-height: 120svh;
+        }
+
+        .g-publication {
+            align-items: start;
+            gap: 18px;
+            grid-template-columns: 1fr;
+            margin-top: 70px;
+        }
+
+        .g-publication h3 {
+            font-size: 1.45rem;
+        }
+
+        .g-current-work {
+            gap: 10px;
+            grid-template-columns: auto 1fr;
+        }
+
+        .g-current-work small {
+            grid-column: 2;
+        }
+
+        .g-teaching {
+            padding-bottom: 0;
+        }
+
+        .g-teaching-grid {
+            grid-template-columns: 1fr;
+            margin: 70px 0 90px;
+        }
+
+        .g-footer {
+            align-items: start;
+            flex-direction: column;
+            gap: 70px;
+            margin-left: -18px;
+            margin-right: -18px;
+            padding-left: 18px;
+            padding-right: 18px;
+        }
+
+        .g-footer div {
+            align-items: flex-start;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .h-hero {
+            min-height: calc(100svh - 68px);
+            padding: 60px 18px;
+        }
+
+        .h-hero-title h1 {
+            font-size: clamp(4.7rem, 23vw, 6.6rem);
+        }
+
+        .h-portrait {
+            right: 8px;
+            top: 41%;
+            width: 112px;
+        }
+
+        .h-hero-index {
+            align-items: flex-start;
+            bottom: 8%;
+            flex-direction: column;
+            gap: 8px;
+            left: 18px;
+        }
+
+        .h-tide {
+            height: 48%;
+            width: 155vw;
+        }
+
+        .h-body {
+            display: block;
+        }
+
+        .h-index {
+            display: none;
+        }
+
+        .h-section {
+            min-height: auto;
+            padding: 90px 18px;
+        }
+
+        .h-section > h2 {
+            font-size: clamp(3.1rem, 15vw, 4.7rem);
+        }
+
+        .h-about {
+            min-height: 100svh;
+        }
+
+        .h-about-copy {
+            grid-template-columns: 1fr;
+            margin-top: 80px;
+        }
+
+        .h-research {
+            min-height: 100svh;
+        }
+
+        .h-research-row {
+            align-items: flex-start;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .h-publications article {
+            grid-template-columns: 1fr;
+            margin-top: 70px;
+        }
+
+        .h-counts {
+            align-items: flex-start;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 80px;
+        }
+
+        .h-teaching ol {
+            margin-top: 70px;
+        }
+
+        .h-teaching li {
+            font-size: 1.4rem;
+        }
+
+        .h-footer {
+            min-height: 80svh;
+            padding: 90px 18px;
+        }
+
+        .h-footer div {
+            align-items: flex-start;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .prototype-switcher {
+            bottom: 12px;
+        }
+
+        .prototype-switcher output {
+            min-width: 164px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        :global(html) {
+            scroll-behavior: auto;
+        }
+
+        :global([data-scroll-reveal]) {
+            opacity: 1;
+            transform: none;
+            transition: none;
+        }
+
+        .i-wave {
+            --i-wave-shift: 0px !important;
+        }
+
+        .i-wave-line {
+            animation: none;
+            stroke-dashoffset: 0;
+        }
+    }
+</style>

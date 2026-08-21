@@ -1,0 +1,116 @@
+---
+import OpeningHero from "./OpeningHero.astro";
+import ContactSection from "./ContactSection.astro";
+import SiteFooter from "./SiteFooter.astro";
+import {
+    contact,
+    getFeaturedPublication,
+    getProfileCopy,
+    type Language,
+} from "../data/profile";
+
+interface Props {
+    language: Language;
+}
+
+const { language } = Astro.props;
+const copy = getProfileCopy(language);
+const featuredPublication = getFeaturedPublication();
+const archivePath = language === "fr" ? "/fr/publications/" : "/publications/";
+---
+
+<main id="main-content" class="profile-page">
+    <OpeningHero {language} />
+
+    <div class="profile-layout">
+        <aside class="section-index" aria-label={copy.navigation.pageIndexLabel}>
+            <p>{copy.navigation.indexTitle[0]}<br />{copy.navigation.indexTitle[1]}</p>
+            <a href="#about"><span>01</span>{copy.navigation.about}</a>
+            <a href="#research"><span>02</span>{copy.navigation.research}</a>
+            <a href="#publications"><span>03</span>{copy.navigation.publications}</a>
+            <a href="#teaching"><span>04</span>{copy.navigation.teaching}</a>
+            <a href="#contact"><span>05</span>{copy.navigation.contact}</a>
+        </aside>
+
+        <div class="profile-stream">
+            <section class="profile-section about-section" id="about">
+                <p class="section-label" data-reveal>{copy.about.label}</p>
+                <h2 data-reveal>{copy.about.heading}</h2>
+                <div class="about-section__content">
+                    <div class="about-section__copy" data-reveal>
+                        {copy.about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+                    </div>
+                    <figure class="about-section__portrait" data-reveal>
+                        <img
+                            src={contact.portrait}
+                            width="222"
+                            height="300"
+                            loading="lazy"
+                            alt={copy.about.portraitAlt}
+                        />
+                        <figcaption>{copy.about.portraitCaption}</figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <section class="profile-section research-section" id="research">
+                <p class="section-label" data-reveal>{copy.research.label}</p>
+                <h2 data-reveal>{copy.research.heading}</h2>
+                <div class="research-section__copy" data-reveal>
+                    {copy.research.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+                </div>
+                <div class="research-section__themes" data-line-reveal>
+                    <p>{copy.research.themesLabel}</p>
+                    <ol>
+                        {copy.research.themes.map((theme) => <li>{theme}</li>)}
+                    </ol>
+                </div>
+                <p class="research-section__methods" data-reveal>{copy.research.methods}</p>
+                <svg class="research-section__current" viewBox="0 0 900 220" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M0 105c132-95 207 77 348-4s242-42 348 23 148 30 204-11" />
+                </svg>
+            </section>
+
+            <section class="profile-section publications-section" id="publications">
+                <p class="section-label" data-reveal>{copy.publicationSelection.label}</p>
+                <h2 data-reveal>{copy.publicationSelection.heading}</h2>
+                <article class="featured-publication" data-reveal>
+                    <div class="featured-publication__date">
+                        <strong>{featuredPublication.displayDate}</strong>
+                        <span>{copy.publicationSelection.selected}</span>
+                    </div>
+                    <div>
+                        <p class="record-meta">{featuredPublication.type[language]} · {featuredPublication.status[language]}</p>
+                        <h3>{featuredPublication.title}</h3>
+                        <p class="record-source">{featuredPublication.authors} · {featuredPublication.source}</p>
+                    </div>
+                    <a class="text-action" href={featuredPublication.href}>
+                        {copy.publicationSelection.readPdf}
+                        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M8 5h7v7" /></svg>
+                    </a>
+                </article>
+                <div class="publication-counts" data-line-reveal>
+                    {copy.publicationSelection.counts.map(([count, label]) => (
+                        <p><strong>{count}</strong><span>{label}</span></p>
+                    ))}
+                </div>
+                <a class="archive-link" href={archivePath}>
+                    {copy.publicationSelection.viewArchive}
+                    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m0 0-5-5m5 5-5 5" /></svg>
+                </a>
+            </section>
+
+            <section class="profile-section teaching-section" id="teaching">
+                <p class="section-label" data-reveal>{copy.teaching.label}</p>
+                <h2 data-reveal>{copy.teaching.heading}</h2>
+                <ol class="course-list" data-reveal>
+                    {copy.teaching.courses.map((course) => <li>{course}</li>)}
+                </ol>
+                <p class="teaching-section__summary" data-reveal>{copy.teaching.summary}</p>
+            </section>
+
+            <ContactSection {language} />
+            <SiteFooter {language} />
+        </div>
+    </div>
+</main>

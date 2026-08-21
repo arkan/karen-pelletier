@@ -1,34 +1,82 @@
 ---
-import Seo from "./Seo.astro";
-import { ClientRouter } from "astro:transitions";
 import siteData from "../data/siteData.json";
+import type { Language } from "../data/profile";
 
-const { title, description, image, frontmatter, robots } = Astro.props;
-const { author, authorEmail, authorLinkedin } = siteData;
+interface Props {
+    title: string;
+    description: string;
+    language: Language;
+    canonicalPath: string;
+    alternatePath: string;
+    robots?: string;
+}
+
+const {
+    title,
+    description,
+    language,
+    canonicalPath,
+    alternatePath,
+    robots = "index, follow",
+} = Astro.props;
+
+const canonicalUrl = new URL(canonicalPath, Astro.site);
+const alternateUrl = new URL(alternatePath, Astro.site);
+const englishUrl = language === "en" ? canonicalUrl : alternateUrl;
+const frenchUrl = language === "fr" ? canonicalUrl : alternateUrl;
+const imageUrl = new URL(siteData.image.src, Astro.site);
+const locale = language === "fr" ? "fr_FR" : "en_US";
+const alternateLocale = language === "fr" ? "en_US" : "fr_FR";
+const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: siteData.author,
+    url: new URL("/", Astro.site).toString(),
+    image: imageUrl.toString(),
+    jobTitle: language === "fr"
+        ? "Chercheuse en médias sociaux et communication"
+        : siteData.description,
+    sameAs: [siteData.authorLinkedin],
+    alumniOf: {
+        "@type": "CollegeOrUniversity",
+        name: "University of Geneva",
+    },
+};
 ---
 
 <head>
-    <title>{title}</title>
-    <ClientRouter />
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="sitemap" href="/sitemap-index.xml" />
-    <link
-        rel="alternate"
-        type="application/rss+xml"
-        title={author}
-        href={new URL("rss.xml", Astro.site)}
-    />
+    <meta name="author" content={siteData.author} />
+    <meta name="robots" content={robots} />
+    <meta name="theme-color" content="#faf6f2" />
 
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="en" href={englishUrl} />
+    <link rel="alternate" hreflang="fr" href={frenchUrl} />
+    <link rel="alternate" hreflang="x-default" href={englishUrl} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="manifest" href="/site.webmanifest" />
 
-    <Seo {title} {description} url={Astro.url} {image} {frontmatter} {robots} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteData.title} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content={locale} />
+    <meta property="og:locale:alternate" content={alternateLocale} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:width" content="222" />
+    <meta property="og:image:height" content="300" />
+    <meta property="og:image:alt" content={siteData.image.alt} />
 
-    <meta name="author" content={author} />
-    <link href={authorEmail} rel="me" />
-    <link href={authorLinkedin} rel="me" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 </head>

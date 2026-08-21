@@ -1,76 +1,19 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import SectionIntro from "../sections/intro.astro";
-import SectionAbout from "../sections/about.astro";
-import SectionPublications from "../sections/publications.astro";
-import SectionWorkInProgress from "../sections/work-in-progress.astro";
-import SectionResearchInterests from "../sections/research-interests.astro";
-import SectionTeaching from "../sections/teaching.astro";
+import ProfilePage from "../components/ProfilePage.astro";
+import { getProfileCopy } from "../data/profile";
+
+const language = "en";
+const copy = getProfileCopy(language);
 ---
 
-<Layout title="Karen Pelletier" description="Media Culture Researcher">
-    <SectionIntro />
-    <SectionAbout />
-    <SectionPublications />
-    <SectionWorkInProgress />
-    <SectionResearchInterests />
-    <SectionTeaching />
+<Layout
+    title={`${copy.title} · ${copy.role}`}
+    description={copy.description}
+    {language}
+    page="home"
+    canonicalPath="/"
+    alternatePath="/fr/"
+>
+    <ProfilePage {language} />
 </Layout>
-
-<script>
-    // Navbar background color change on scroll
-    document.addEventListener("scroll", () => {
-        const sections = document.querySelectorAll("section");
-        const navbar = document.querySelector("nav");
-
-        sections.forEach((section) => {
-            const rect = section.getBoundingClientRect();
-
-            if (rect.top <= navbar.offsetHeight) {
-                const currentColor = Array.from(section.classList).find(
-                    (className) => className.startsWith("bg-"),
-                );
-
-                if (navbar) {
-                    navbar.classList.remove(
-                        ...Array.from(navbar.classList).filter((c) =>
-                            c.startsWith("bg-"),
-                        ),
-                    );
-                    if (section === sections[0]) {
-                        navbar.classList.add("bg-light-beige");
-                    } else {
-                        navbar.classList.add(currentColor || "bg-light-beige");
-                    }
-                }
-            }
-        });
-    });
-
-    // IntersectionObserver for scroll-triggered animations
-    const animateOnScrollObserver = new IntersectionObserver(
-        (entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add("is-visible");
-                }
-            });
-        },
-        {
-            threshold: 0.1,
-            rootMargin: "0px 0px -50px 0px",
-        }
-    );
-
-    // Observe all elements with animation classes
-    document.querySelectorAll(".animate-on-scroll, .animate-fade-left, .animate-fade-right, .animate-scale, .section-title").forEach((el) => {
-        animateOnScrollObserver.observe(el);
-    });
-
-    // Smooth image loading
-    document.querySelectorAll('img[loading="lazy"]').forEach((img) => {
-        img.addEventListener("load", () => {
-            img.classList.add("loaded");
-        });
-    });
-</script>

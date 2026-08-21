@@ -1,0 +1,77 @@
+---
+import { getProfileCopy, type Language } from "../data/profile";
+
+interface Props {
+    language: Language;
+    page: "home" | "publications" | "plain";
+}
+
+const { language, page } = Astro.props;
+const copy = getProfileCopy(language);
+const homePath = language === "fr" ? "/fr/" : "/";
+const publicationsPath = language === "fr" ? "/fr/publications/" : "/publications/";
+const alternatePath = language === "fr"
+    ? page === "publications" ? "/publications/" : "/"
+    : page === "publications" ? "/fr/publications/" : "/fr/";
+
+const items = [
+    { id: "about", label: copy.navigation.about },
+    { id: "research", label: copy.navigation.research },
+    { id: "publications", label: copy.navigation.publications },
+    { id: "teaching", label: copy.navigation.teaching },
+    { id: "contact", label: copy.navigation.contact },
+];
+---
+
+<nav
+    class:list={["site-nav", page === "home" && "site-nav--hero", page !== "home" && "is-past-hero"]}
+    aria-label={copy.navigation.primaryLabel}
+    data-site-navigation
+>
+    <a class="site-nav__signature" href={homePath}>Karen Pelletier</a>
+
+    <button
+        class="site-nav__menu"
+        type="button"
+        aria-expanded="false"
+        aria-controls="primary-navigation-links"
+        data-menu-toggle
+        data-open-label={copy.navigation.menu}
+        data-close-label={copy.navigation.closeMenu}
+    >
+        <span data-menu-label>{copy.navigation.menu}</span>
+    </button>
+
+    <div class="site-nav__links" id="primary-navigation-links" data-navigation-links>
+        {
+            items.map((item) => {
+                const href = item.id === "publications" && page === "publications"
+                    ? publicationsPath
+                    : `${page === "home" ? "" : homePath}#${item.id}`;
+                return (
+                    <a href={href} aria-current={item.id === "publications" && page === "publications" ? "page" : undefined}>
+                        {item.label}
+                    </a>
+                );
+            })
+        }
+    </div>
+
+    <div class="site-nav__languages" aria-label={copy.navigation.languageLabel}>
+        {
+            language === "en" ? (
+                <>
+                    <span aria-current="true">EN</span>
+                    <span aria-hidden="true">/</span>
+                    <a href={alternatePath} lang="fr" hreflang="fr" data-language-alternate data-alternate-path={alternatePath}>FR</a>
+                </>
+            ) : (
+                <>
+                    <a href={alternatePath} lang="en" hreflang="en" data-language-alternate data-alternate-path={alternatePath}>EN</a>
+                    <span aria-hidden="true">/</span>
+                    <span aria-current="true">FR</span>
+                </>
+            )
+        }
+    </div>
+</nav>

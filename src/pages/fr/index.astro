@@ -1,0 +1,19 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ProfilePage from "../../components/ProfilePage.astro";
+import { getProfileCopy } from "../../data/profile";
+
+const language = "fr";
+const copy = getProfileCopy(language);
+---
+
+<Layout
+    title={`${copy.title} · ${copy.role}`}
+    description={copy.description}
+    {language}
+    page="home"
+    canonicalPath="/fr/"
+    alternatePath="/"
+>
+    <ProfilePage {language} />
+</Layout>

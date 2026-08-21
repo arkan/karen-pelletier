@@ -2,11 +2,11 @@
     "title": "Karen Pelletier",
     "description": "Social Media & Communication Researcher",
     "image": {
-        "src": "/images/default-illustration.jpg",
-        "alt": "Karen Pelletier"
+        "src": "/images/karen-pelletier.jpg",
+        "alt": "Portrait of Karen Pelletier"
     },
     "author": "Karen Pelletier",
-    "authorEmail": "karen.pelletier@unige.ch",
+    "authorEmail": "karen@karenpelletier.ch",
     "authorWebsite": "https://karenpelletier.ch",
     "authorLinkedin": "https://www.linkedin.com/in/karen-pelletier-gen%C3%A8ve/"
 }

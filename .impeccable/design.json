@@ -1,0 +1,323 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-08-21T11:11:00Z",
+  "title": "Design System: Karen Pelletier",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Warm Paper",
+        "tonalRamp": [
+          "oklch(15% 0.0068 67.7)",
+          "oklch(27% 0.0068 67.7)",
+          "oklch(39% 0.0068 67.7)",
+          "oklch(51% 0.0068 67.7)",
+          "oklch(63% 0.0068 67.7)",
+          "oklch(75% 0.0068 67.7)",
+          "oklch(87% 0.0068 67.7)",
+          "oklch(95% 0.0068 67.7)"
+        ]
+      },
+      "beige": {
+        "role": "tertiary",
+        "displayName": "Quiet Beige",
+        "tonalRamp": [
+          "oklch(15% 0.0225 67.5)",
+          "oklch(27% 0.0225 67.5)",
+          "oklch(39% 0.0225 67.5)",
+          "oklch(51% 0.0225 67.5)",
+          "oklch(63% 0.0225 67.5)",
+          "oklch(75% 0.0225 67.5)",
+          "oklch(87% 0.0225 67.5)",
+          "oklch(95% 0.0225 67.5)"
+        ]
+      },
+      "blush": {
+        "role": "tertiary",
+        "displayName": "Editorial Blush",
+        "tonalRamp": [
+          "oklch(15% 0.0265 54.5)",
+          "oklch(27% 0.0265 54.5)",
+          "oklch(39% 0.0265 54.5)",
+          "oklch(51% 0.0265 54.5)",
+          "oklch(63% 0.0265 54.5)",
+          "oklch(75% 0.0265 54.5)",
+          "oklch(87% 0.0265 54.5)",
+          "oklch(95% 0.0265 54.5)"
+        ]
+      },
+      "apricot": {
+        "role": "secondary",
+        "displayName": "Measured Apricot",
+        "tonalRamp": [
+          "oklch(15% 0.0748 59.1)",
+          "oklch(27% 0.0748 59.1)",
+          "oklch(39% 0.0748 59.1)",
+          "oklch(51% 0.0748 59.1)",
+          "oklch(63% 0.0748 59.1)",
+          "oklch(75% 0.0748 59.1)",
+          "oklch(87% 0.0748 59.1)",
+          "oklch(95% 0.0748 59.1)"
+        ]
+      },
+      "olive": {
+        "role": "primary",
+        "displayName": "Research Olive",
+        "tonalRamp": [
+          "oklch(15% 0.0629 103.8)",
+          "oklch(27% 0.0629 103.8)",
+          "oklch(39% 0.0629 103.8)",
+          "oklch(51% 0.0629 103.8)",
+          "oklch(63% 0.0629 103.8)",
+          "oklch(75% 0.0629 103.8)",
+          "oklch(87% 0.0629 103.8)",
+          "oklch(95% 0.0629 103.8)"
+        ]
+      },
+      "olive-dark": {
+        "role": "primary",
+        "displayName": "Archive Olive Dark",
+        "tonalRamp": [
+          "oklch(15% 0.0422 99.0)",
+          "oklch(27% 0.0422 99.0)",
+          "oklch(39% 0.0422 99.0)",
+          "oklch(51% 0.0422 99.0)",
+          "oklch(63% 0.0422 99.0)",
+          "oklch(75% 0.0422 99.0)",
+          "oklch(87% 0.0422 99.0)",
+          "oklch(95% 0.0422 99.0)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Warm Ink",
+        "tonalRamp": [
+          "oklch(15% 0.0278 49.4)",
+          "oklch(27% 0.0278 49.4)",
+          "oklch(39% 0.0278 49.4)",
+          "oklch(51% 0.0278 49.4)",
+          "oklch(63% 0.0278 49.4)",
+          "oklch(75% 0.0278 49.4)",
+          "oklch(87% 0.0278 49.4)",
+          "oklch(95% 0.0278 49.4)"
+        ]
+      },
+      "light": {
+        "role": "neutral",
+        "displayName": "Soft Light",
+        "tonalRamp": [
+          "oklch(15% 0.0102 67.7)",
+          "oklch(27% 0.0102 67.7)",
+          "oklch(39% 0.0102 67.7)",
+          "oklch(51% 0.0102 67.7)",
+          "oklch(63% 0.0102 67.7)",
+          "oklch(75% 0.0102 67.7)",
+          "oklch(87% 0.0102 67.7)",
+          "oklch(95% 0.0102 67.7)"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "tonalRamp": [
+          "color-mix(in srgb, oklch(15% 0.0278 49.4) 30%, transparent)",
+          "color-mix(in srgb, oklch(27% 0.0278 49.4) 30%, transparent)",
+          "color-mix(in srgb, oklch(39% 0.0278 49.4) 30%, transparent)",
+          "color-mix(in srgb, oklch(51% 0.0278 49.4) 30%, transparent)",
+          "color-mix(in srgb, oklch(63% 0.0278 49.4) 30%, transparent)",
+          "color-mix(in srgb, oklch(75% 0.0278 49.4) 30%, transparent)",
+          "color-mix(in srgb, oklch(87% 0.0278 49.4) 30%, transparent)",
+          "color-mix(in srgb, oklch(95% 0.0278 49.4) 30%, transparent)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Opening Display",
+        "purpose": "The two-line public name and largest opening statements."
+      },
+      "headline": {
+        "displayName": "Chapter Headline",
+        "purpose": "Section questions, archive groups, and footer invitation."
+      },
+      "title": {
+        "displayName": "Record Title",
+        "purpose": "Publication and course titles."
+      },
+      "body": {
+        "displayName": "Editorial Body",
+        "purpose": "Biographical and research prose in short columns."
+      },
+      "label": {
+        "displayName": "Evidence Label",
+        "purpose": "Navigation, metadata, counters, captions, and actions."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-expressive",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "The recurring deceleration curve for directional movement and reveal."
+      },
+      {
+        "name": "underline-draw",
+        "value": "280ms cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Navigation underline growth."
+      },
+      {
+        "name": "reveal-opacity",
+        "value": "620ms ease",
+        "purpose": "Content entrance opacity."
+      },
+      {
+        "name": "reveal-translate",
+        "value": "760ms cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Twenty-pixel vertical content entrance."
+      },
+      {
+        "name": "line-reveal",
+        "value": "840ms cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Horizontal clip-path exposure for ruled groups."
+      },
+      {
+        "name": "opening-line-trace",
+        "value": "1500ms 280ms cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "One-time stroke trace of the opening current."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact-desktop",
+        "value": "1000px"
+      },
+      {
+        "name": "mobile",
+        "value": "720px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Sticky Navigation",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "A 68px translucent paper bar with quiet utility links, language control, and a mobile menu threshold.",
+      "html": "<nav class=\"ds-site-nav\" aria-label=\"Primary navigation\"><a class=\"ds-site-nav__signature\" href=\"#\">Karen Pelletier</a><button class=\"ds-site-nav__menu\" type=\"button\">Menu</button><div class=\"ds-site-nav__links\"><a href=\"#about\" aria-current=\"page\">About</a><a href=\"#research\">Research</a><a href=\"#publications\">Publications</a><a href=\"#teaching\">Teaching</a></div><div class=\"ds-site-nav__languages\"><span aria-current=\"true\">EN</span><span aria-hidden=\"true\">/</span><a href=\"#\">FR</a></div></nav>",
+      "css": ".ds-site-nav { align-items: center; backdrop-filter: blur(12px); background: color-mix(in srgb, var(--paper, #faf6f2) 91%, transparent); border-bottom: 1px solid var(--hairline, color-mix(in srgb, #55443b 30%, transparent)); color: var(--ink, #55443b); display: grid; font-family: var(--utility, \"proxima-nova\", \"Helvetica Neue\", Arial, sans-serif); font-size: 0.75rem; font-synthesis: none; font-weight: 100; grid-template-columns: 1fr auto 1fr; height: 68px; letter-spacing: 0.075em; padding: 0 clamp(22px, 4vw, 68px); text-transform: uppercase; } .ds-site-nav a { color: inherit; text-decoration: none; } .ds-site-nav__signature { justify-self: start; } .ds-site-nav__links { display: flex; gap: clamp(18px, 2.4vw, 34px); } .ds-site-nav__links a, .ds-site-nav__languages a, .ds-site-nav__signature { position: relative; } .ds-site-nav__links a::after, .ds-site-nav__languages a::after, .ds-site-nav__signature::after { background: currentColor; bottom: -8px; content: \"\"; height: 1px; left: 0; position: absolute; transform: scaleX(0); transform-origin: right; transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1); width: 100%; } .ds-site-nav__links a:hover::after, .ds-site-nav__links a[aria-current=\"page\"]::after, .ds-site-nav__languages a:hover::after, .ds-site-nav__signature:hover::after { transform: scaleX(1); transform-origin: left; } .ds-site-nav__languages { display: flex; gap: 0.45rem; justify-self: end; } .ds-site-nav__languages span[aria-current=\"true\"] { color: var(--olive, #747044); } .ds-site-nav__menu { display: none; } .ds-site-nav :focus-visible { outline: 2px solid var(--olive-dark, #4f4a2f); outline-offset: 5px; } @media (max-width: 720px) { .ds-site-nav { gap: 18px; grid-template-columns: 1fr auto auto; padding: 0 18px; } .ds-site-nav__menu { background: transparent; border: 0; color: inherit; display: block; font: inherit; letter-spacing: inherit; padding: 8px 0; text-transform: uppercase; } .ds-site-nav__links { display: none; } } @media (prefers-reduced-motion: reduce) { .ds-site-nav__links a::after, .ds-site-nav__languages a::after, .ds-site-nav__signature::after { transition-duration: 0.01ms; } }"
+    },
+    {
+      "name": "Opening Hero and Continuous Wave",
+      "kind": "custom",
+      "refersTo": "opening-hero",
+      "description": "A portrait-free first viewport led by the public name and closed by the signature beige-and-olive current.",
+      "html": "<section class=\"ds-opening\"><div class=\"ds-opening__copy\"><p class=\"ds-opening__role\">Social Media &amp; Communication Researcher</p><h1><span>Karen</span> <span>Pelletier</span></h1><a class=\"ds-opening__action\" href=\"#research\">Explore the research<svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M10 3v13m0 0 5-5m-5 5-5-5\" /></svg></a></div><svg class=\"ds-opening__wave\" viewBox=\"0 0 1440 320\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path class=\"ds-opening__wave-fill\" d=\"M0 192 48 186.7C96 181 192 171 288 144S480 75 576 101.3 768 224 864 224s192-96 288-96 192 96 240 144l48 48v0H0Z\" /><path class=\"ds-opening__wave-line\" pathLength=\"1\" d=\"M0 192 48 186.7C96 181 192 171 288 144S480 75 576 101.3 768 224 864 224s192-96 288-96 192 96 240 144l48 48\" /></svg></section>",
+      "css": ".ds-opening { background: var(--paper, #faf6f2); color: var(--ink, #55443b); min-height: calc(100svh - 68px); overflow: hidden; padding: clamp(62px, 9vh, 108px) clamp(24px, 6vw, 92px) 0; position: relative; } .ds-opening__copy { margin: 0 auto; max-width: 1400px; position: relative; z-index: 2; } .ds-opening__role { color: var(--olive, #747044); font-family: var(--utility, \"proxima-nova\", \"Helvetica Neue\", Arial, sans-serif); font-size: 0.78rem; font-synthesis: none; font-weight: 100; letter-spacing: 0.085em; margin: 0 0 28px; text-transform: uppercase; } .ds-opening h1 { font-family: var(--display, \"ivymode\", \"Iowan Old Style\", \"Palatino Linotype\", Palatino, serif); font-size: clamp(5.3rem, 10.5vw, 10.4rem); font-synthesis: none; font-weight: 300; letter-spacing: -0.035em; line-height: 0.88; margin: 0; } .ds-opening h1 span { display: block; } .ds-opening__action { align-items: center; border-bottom: 1px solid currentColor; color: inherit; display: inline-flex; font-family: var(--utility, \"proxima-nova\", \"Helvetica Neue\", Arial, sans-serif); font-size: 0.75rem; font-synthesis: none; font-weight: 100; gap: 2rem; letter-spacing: 0.075em; margin-top: clamp(36px, 6vh, 58px); padding-bottom: 8px; text-decoration: none; text-transform: uppercase; } .ds-opening__action svg { fill: none; height: 18px; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.4; transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1); width: 18px; } .ds-opening__action:hover svg { transform: translateY(4px); } .ds-opening__action:focus-visible { outline: 2px solid var(--olive-dark, #4f4a2f); outline-offset: 5px; } .ds-opening__wave { bottom: -1px; height: 44%; left: 50%; position: absolute; transform: translateX(-50%); width: 100%; } .ds-opening__wave-fill { fill: var(--beige, #f2e5d8); } .ds-opening__wave-line { animation: ds-trace-current 1500ms 280ms cubic-bezier(0.22, 1, 0.36, 1) both; fill: none; stroke: var(--olive, #747044); stroke-dasharray: 1; stroke-dashoffset: 1; stroke-width: 2; vector-effect: non-scaling-stroke; } @keyframes ds-trace-current { to { stroke-dashoffset: 0; } } @media (max-width: 720px) { .ds-opening { padding: 56px 18px 0; } .ds-opening h1 { font-size: clamp(4.7rem, 23vw, 6.7rem); line-height: 0.9; } .ds-opening__wave { height: 46%; width: 160vw; } } @media (prefers-reduced-motion: reduce) { .ds-opening__action svg { transition-duration: 0.01ms; } .ds-opening__wave-line { animation: none; stroke-dashoffset: 0; } }"
+    },
+    {
+      "name": "Thin Text Action",
+      "kind": "button",
+      "refersTo": "thin-action",
+      "description": "The canonical unfilled action for opening verified evidence or continuing through the record.",
+      "html": "<a class=\"ds-text-action\" href=\"#\">Open publication<svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M5 15 15 5M8 5h7v7\" /></svg></a>",
+      "css": ".ds-text-action { align-items: center; border-bottom: 1px solid currentColor; color: var(--ink, #55443b); display: inline-flex; font-family: var(--utility, \"proxima-nova\", \"Helvetica Neue\", Arial, sans-serif); font-size: 0.75rem; font-synthesis: none; font-weight: 100; gap: 1rem; letter-spacing: 0.075em; padding-bottom: 7px; text-decoration: none; text-transform: uppercase; } .ds-text-action svg { fill: none; height: 18px; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.4; transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1); width: 18px; } .ds-text-action:hover svg { transform: translate(3px, -3px); } .ds-text-action:focus-visible { outline: 2px solid var(--olive-dark, #4f4a2f); outline-offset: 5px; } @media (prefers-reduced-motion: reduce) { .ds-text-action svg { transition-duration: 0.01ms; } }"
+    },
+    {
+      "name": "Sticky Research Index",
+      "kind": "nav",
+      "refersTo": "sticky-index",
+      "description": "The desktop orientation rail that numbers the academic record without badges or cards.",
+      "html": "<aside class=\"ds-section-index\" aria-label=\"Page index\"><p>Research<br />profile</p><a href=\"#about\"><span>01</span>About</a><a href=\"#research\"><span>02</span>Research</a><a href=\"#publications\"><span>03</span>Publications</a><a href=\"#teaching\"><span>04</span>Teaching</a></aside>",
+      "css": ".ds-section-index { align-self: start; background: var(--paper, #faf6f2); border-right: 1px solid var(--hairline, color-mix(in srgb, #55443b 30%, transparent)); color: var(--ink, #55443b); display: flex; flex-direction: column; gap: 20px; min-height: calc(100vh - 68px); padding: 70px clamp(24px, 4vw, 60px); position: sticky; top: 68px; } .ds-section-index > p { font-family: var(--display, \"ivymode\", \"Iowan Old Style\", \"Palatino Linotype\", Palatino, serif); font-size: 1.75rem; font-synthesis: none; font-weight: 300; line-height: 1.02; margin: 0 0 38px; } .ds-section-index a { color: inherit; font-family: var(--utility, \"proxima-nova\", \"Helvetica Neue\", Arial, sans-serif); font-size: 0.72rem; font-synthesis: none; font-weight: 100; letter-spacing: 0.06em; text-decoration: none; text-transform: uppercase; } .ds-section-index a span { display: inline-block; font-family: var(--display, \"ivymode\", \"Iowan Old Style\", \"Palatino Linotype\", Palatino, serif); font-size: 1.05rem; font-weight: 300; margin-right: 14px; min-width: 1.4rem; } .ds-section-index a:focus-visible { outline: 2px solid var(--olive-dark, #4f4a2f); outline-offset: 5px; } @media (max-width: 720px) { .ds-section-index { display: none; } }"
+    },
+    {
+      "name": "Featured Publication Record",
+      "kind": "custom",
+      "refersTo": "featured-publication",
+      "description": "A ruled evidence row that aligns year, scholarly metadata, title, source, and a verified action.",
+      "html": "<article class=\"ds-featured-publication\"><div class=\"ds-featured-publication__date\"><strong>2021</strong><span>Selected publication</span></div><div class=\"ds-featured-publication__record\"><p class=\"ds-record-meta\">Peer-reviewed article · Published</p><h3>Cancer Types: Their Social Media Coverage, Incidence and Distortion in French-Speaking Countries of the West</h3><p class=\"ds-record-source\">Pelletier, K. &amp; Zimmerli, V. · Health &amp; New Media Research, 5(2), 190–219.</p></div><a class=\"ds-featured-publication__action\" href=\"#\">Read PDF<svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M5 15 15 5M8 5h7v7\" /></svg></a></article>",
+      "css": ".ds-featured-publication { align-items: end; border-bottom: 1px solid var(--ink, #55443b); border-top: 1px solid var(--ink, #55443b); color: var(--ink, #55443b); display: grid; gap: clamp(28px, 5vw, 74px); grid-template-columns: auto 1fr auto; padding: 32px 0; } .ds-featured-publication__date { display: flex; flex-direction: column; gap: 9px; } .ds-featured-publication__date strong { font-family: var(--display, \"ivymode\", \"Iowan Old Style\", \"Palatino Linotype\", Palatino, serif); font-size: clamp(2.8rem, 5vw, 5.1rem); font-synthesis: none; font-weight: 300; line-height: 0.82; } .ds-featured-publication__date span, .ds-record-meta, .ds-record-source { font-family: var(--utility, \"proxima-nova\", \"Helvetica Neue\", Arial, sans-serif); font-size: 0.7rem; font-synthesis: none; font-weight: 100; letter-spacing: 0.07em; line-height: 1.55; text-transform: uppercase; } .ds-record-meta, .ds-record-source { margin: 0; } .ds-record-source { text-transform: none; } .ds-featured-publication h3 { font-family: var(--display, \"ivymode\", \"Iowan Old Style\", \"Palatino Linotype\", Palatino, serif); font-size: clamp(1.55rem, 2.7vw, 2.65rem); font-synthesis: none; font-weight: 300; line-height: 1.08; margin: 18px 0 20px; max-width: 32ch; } .ds-featured-publication__action { align-items: center; border-bottom: 1px solid currentColor; color: inherit; display: inline-flex; font-family: var(--utility, \"proxima-nova\", \"Helvetica Neue\", Arial, sans-serif); font-size: 0.75rem; font-weight: 100; gap: 1rem; letter-spacing: 0.075em; padding-bottom: 7px; text-decoration: none; text-transform: uppercase; white-space: nowrap; } .ds-featured-publication__action svg { fill: none; height: 18px; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.4; transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1); width: 18px; } .ds-featured-publication__action:hover svg { transform: translate(3px, -3px); } .ds-featured-publication__action:focus-visible { outline: 2px solid var(--olive-dark, #4f4a2f); outline-offset: 5px; } @media (max-width: 1000px) { .ds-featured-publication { grid-template-columns: 0.45fr 1.55fr; } .ds-featured-publication__action { grid-column: 2; } } @media (max-width: 720px) { .ds-featured-publication { gap: 22px; grid-template-columns: 1fr; } .ds-featured-publication__action { grid-column: 1; } } @media (prefers-reduced-motion: reduce) { .ds-featured-publication__action svg { transition-duration: 0.01ms; } }"
+    },
+    {
+      "name": "Archive Publication Record",
+      "kind": "custom",
+      "refersTo": "archive-record",
+      "description": "The archive row preserves full scholarly context and states clearly when no verified link exists.",
+      "html": "<article class=\"ds-archive-record\"><div class=\"ds-archive-record__date\"><strong>2026</strong><span>Forthcoming</span></div><div class=\"ds-archive-record__body\"><p class=\"ds-archive-record__meta\">Peer-reviewed article</p><h3>Covid-19, Vaccines and Controversies on Twitter</h3><p class=\"ds-archive-record__source\">Pelletier, K. · Journal of Digital Social Research</p></div><span class=\"ds-archive-record__no-link\">Reference only</span></article>",
+      "css": ".ds-archive-record { align-items: start; border-bottom: 1px solid currentColor; border-top: 1px solid currentColor; color: var(--ink, #55443b); display: grid; gap: clamp(24px, 4vw, 64px); grid-template-columns: 0.42fr 2fr auto; padding: 32px 0 42px; } .ds-archive-record__date { display: flex; flex-direction: column; gap: 8px; } .ds-archive-record__date strong { font-family: var(--display, \"ivymode\", \"Iowan Old Style\", \"Palatino Linotype\", Palatino, serif); font-size: clamp(2.2rem, 4vw, 4.1rem); font-synthesis: none; font-weight: 300; line-height: 0.9; } .ds-archive-record__date span, .ds-archive-record__meta, .ds-archive-record__source, .ds-archive-record__no-link { font-family: var(--utility, \"proxima-nova\", \"Helvetica Neue\", Arial, sans-serif); font-size: 0.7rem; font-synthesis: none; font-weight: 100; letter-spacing: 0.07em; line-height: 1.5; text-transform: uppercase; } .ds-archive-record__meta, .ds-archive-record__source { margin: 0; } .ds-archive-record__source { text-transform: none; } .ds-archive-record h3 { font-family: var(--display, \"ivymode\", \"Iowan Old Style\", \"Palatino Linotype\", Palatino, serif); font-size: clamp(1.45rem, 2.5vw, 2.5rem); font-synthesis: none; font-weight: 300; line-height: 1.08; margin: 18px 0 20px; max-width: 34ch; } .ds-archive-record__no-link { align-self: end; white-space: nowrap; } @media (max-width: 1000px) { .ds-archive-record { grid-template-columns: 0.45fr 1.55fr; } .ds-archive-record__no-link { grid-column: 2; } } @media (max-width: 720px) { .ds-archive-record { gap: 22px; grid-template-columns: 1fr; } .ds-archive-record__no-link { grid-column: 1; } }"
+    },
+    {
+      "name": "Site Footer",
+      "kind": "custom",
+      "refersTo": "footer",
+      "description": "A flat Olive Dark closing chapter with an editorial invitation and a ruled evidence-link row.",
+      "html": "<footer class=\"ds-site-footer\"><h2>Research is a conversation.</h2><div class=\"ds-site-footer__links\"><a href=\"#\">Email</a><a href=\"#\">LinkedIn</a><a href=\"#\">Download CV · PDF</a></div><p class=\"ds-site-footer__credit\">© Karen Pelletier</p></footer>",
+      "css": ".ds-site-footer { background: var(--olive-dark, #4f4a2f); color: var(--light, #fff9f3); min-height: 64svh; padding: clamp(90px, 13vh, 150px) clamp(30px, 7vw, 110px) 46px; } .ds-site-footer h2 { font-family: var(--display, \"ivymode\", \"Iowan Old Style\", \"Palatino Linotype\", Palatino, serif); font-size: clamp(3.5rem, 7vw, 7.4rem); font-synthesis: none; font-weight: 300; letter-spacing: -0.035em; line-height: 0.9; margin: 0; max-width: 9ch; } .ds-site-footer__links { border-top: 1px solid color-mix(in srgb, var(--light, #fff9f3) 48%, transparent); display: flex; font-family: var(--utility, \"proxima-nova\", \"Helvetica Neue\", Arial, sans-serif); font-size: 0.75rem; font-synthesis: none; font-weight: 100; gap: 28px; justify-content: flex-end; letter-spacing: 0.07em; margin-top: clamp(80px, 12vh, 120px); padding-top: 22px; text-transform: uppercase; } .ds-site-footer__links a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.32em; } .ds-site-footer__links a:focus-visible { outline: 2px solid var(--light, #fff9f3); outline-offset: 5px; } .ds-site-footer__credit { font-family: var(--utility, \"proxima-nova\", \"Helvetica Neue\", Arial, sans-serif); font-size: 0.72rem; font-weight: 100; letter-spacing: 0.07em; margin: 80px 0 0; opacity: 0.74; text-transform: uppercase; } @media (max-width: 720px) { .ds-site-footer { min-height: 80svh; padding: 90px 18px 38px; } .ds-site-footer h2 { font-size: clamp(3.4rem, 16vw, 4.8rem); } .ds-site-footer__links { align-items: flex-start; flex-direction: column; gap: 16px; } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Opening Current",
+    "overview": "Opening Current presents the profile as a guided research record: warm, editorial, scholarly, quiet, and precise. Large Ivymode statements establish the argument, while restrained Proxima Nova utility text supplies the evidence, labels, navigation, and actions.\n\nThe visual philosophy is an unfolding sequence of flat tonal chapters joined by one continuous current. It deliberately rejects a generic card-based CV portfolio; hierarchy comes from scale, pacing, color fields, hairline rules, and verified scholarly records rather than decoration.",
+    "keyCharacteristics": [
+      "Flat tonal chapters on warm paper.",
+      "Editorial display type paired with exceptionally light utility text.",
+      "Hairline rules and thin actions instead of containers or raised controls.",
+      "One organic wave and one portrait crop soften an otherwise square system.",
+      "Restrained motion strengthens hierarchy and orientation."
+    ],
+    "rules": [
+      {
+        "name": "The Chapter Color Rule",
+        "body": "Use each tonal field as a full editorial chapter, not as a small badge, chip, or decorative card fill.",
+        "section": "colors"
+      },
+      {
+        "name": "The Warm Contrast Rule",
+        "body": "Pair olive fields with Soft Light and pale fields with Warm Ink; do not introduce pure black or cold white.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two-Weight Rule",
+        "body": "Use Ivymode only at its verified 300 face and Proxima Nova only at its verified Thin 100 face; do not synthesize intermediate or bold utility weights.",
+        "section": "typography"
+      },
+      {
+        "name": "The Evidence Voice Rule",
+        "body": "Let Ivymode state the argument and Proxima Nova index the evidence.",
+        "section": "typography"
+      },
+      {
+        "name": "The Continuous Record Rule",
+        "body": "Preserve one readable stream with section borders and sticky orientation; do not fragment the page into independent dashboard tiles.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat Chapter Rule",
+        "body": "Never add drop shadows to sections, publication records, actions, or navigation; use tone and hairline separation instead.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Singular Organic Rule",
+        "body": "Curves belong to the current and portrait silhouette; keep functional components flat and rectilinear.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Restrained Motion Rule",
+        "body": "Animate orientation and reading order only; motion must never compete with publication evidence.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "Do build hierarchy with full-width tonal chapters, large editorial type, and one-pixel rules.",
+      "Do keep scholarly metadata compact, uppercase, and visibly attached to its record.",
+      "Do preserve the sticky index on wide screens and the linear reading order on mobile.",
+      "Do provide visible keyboard focus and reduced-motion behavior for every interactive or revealed element."
+    ],
+    "donts": [
+      "Don't turn publications, teaching entries, or research themes into cards, chips, or floating panels.",
+      "Don't add shadows, generic rounded controls, gradients, stock imagery, or extra decorative illustrations.",
+      "Don't use unverified font faces or synthesize Proxima Nova weights beyond the Thin 100 face.",
+      "Don't animate evidence for spectacle or leave interactive content clipped when it receives focus."
+    ]
+  }
+}

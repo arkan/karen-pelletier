@@ -1,0 +1,15 @@
+---
+import { getProfileCopy, type Language } from "../data/profile";
+
+interface Props {
+    language: Language;
+}
+
+const { language } = Astro.props;
+const copy = getProfileCopy(language).footer;
+---
+
+<footer class="site-footer">
+    <p class="site-footer__credit">© {new Date().getFullYear()} {copy.rights}</p>
+    <a class="site-footer__top" href="#top">{copy.backToTop}</a>
+</footer>

@@ -17,6 +17,7 @@ export default defineConfig({
     }
   },
   integrations: [sitemap({
-    filenameBase: "sitemap"
+    filenameBase: "sitemap",
+    filter: (page) => !page.includes('/prototype/')
   })],
 });

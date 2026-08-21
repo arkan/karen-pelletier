@@ -1,0 +1,76 @@
+---
+import SiteFooter from "./SiteFooter.astro";
+import {
+    getProfileCopy,
+    getPublicationGroup,
+    type Language,
+    type PublicationGroup,
+} from "../data/profile";
+
+interface Props {
+    language: Language;
+}
+
+const { language } = Astro.props;
+const copy = getProfileCopy(language);
+const homePath = language === "fr" ? "/fr/" : "/";
+const groups: PublicationGroup[] = ["scholarly", "workInProgress", "thesis"];
+---
+
+<main id="main-content" class="archive-page">
+    <header class="archive-opening">
+        <a class="archive-opening__back" href={homePath}>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4m0 0 5-5m-5 5 5 5" /></svg>
+            {copy.archive.back}
+        </a>
+        <h1>{copy.archive.title}</h1>
+        <p>{copy.archive.description}</p>
+        <svg class="archive-opening__wave" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 112c210 91 344-76 555-16s333 138 524 49 246-61 361 1v114H0Z" />
+        </svg>
+    </header>
+
+    <div class="archive-groups">
+        {
+            groups.map((group, groupIndex) => {
+                const records = getPublicationGroup(group);
+                return (
+                    <section class:list={["archive-group", `archive-group--${group}`]} id={group}>
+                        <header data-reveal>
+                            <span>{String(groupIndex + 1).padStart(2, "0")}</span>
+                            <h2>{copy.archive.groups[group]}</h2>
+                            <strong>{String(records.length).padStart(2, "0")}</strong>
+                        </header>
+                        <div class="archive-records">
+                            {records.map((record) => (
+                                <article class="archive-record" data-reveal>
+                                    <div class="archive-record__date">
+                                        <strong>{record.displayDate}</strong>
+                                        <span>{record.status[language]}</span>
+                                    </div>
+                                    <div>
+                                        <p class="record-meta">{record.type[language]}</p>
+                                        <h3>{record.title}</h3>
+                                        <p class="record-source">
+                                            {record.authors}{record.source ? ` · ${record.source}` : ""}
+                                        </p>
+                                    </div>
+                                    {record.href ? (
+                                        <a class="text-action" href={record.href}>
+                                            {copy.archive.openPdf}
+                                            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M8 5h7v7" /></svg>
+                                        </a>
+                                    ) : (
+                                        <span class="archive-record__no-link">{copy.archive.noLink}</span>
+                                    )}
+                                </article>
+                            ))}
+                        </div>
+                    </section>
+                );
+            })
+        }
+    </div>
+
+    <SiteFooter {language} />
+</main>

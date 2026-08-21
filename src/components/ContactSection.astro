@@ -1,0 +1,39 @@
+---
+import { contact, getProfileCopy, type Language } from "../data/profile";
+
+interface Props {
+    language: Language;
+}
+
+const { language } = Astro.props;
+const copy = getProfileCopy(language).contact;
+const [emailName, emailDomain] = contact.email.split("@");
+---
+
+<section class="profile-section contact-section" id="contact">
+    <div class="contact-section__introduction">
+        <p class="section-label" data-reveal>{copy.label}</p>
+        <h2 data-reveal>{copy.heading}</h2>
+        <p class="contact-section__copy" data-reveal>{copy.body}</p>
+    </div>
+
+    <a
+        class="contact-section__email"
+        href={`mailto:${contact.email}`}
+        aria-label={`${copy.emailLabel}: ${contact.email}`}
+        data-reveal
+    >
+        <span aria-hidden="true">{emailName}@</span><span class="contact-section__email-domain" aria-hidden="true">{emailDomain}</span>
+    </a>
+
+    <div class="contact-section__links" data-reveal>
+        <a class="text-action" href={contact.linkedin} rel="me">
+            {copy.linkedin}
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M8 5h7v7" /></svg>
+        </a>
+        <a class="text-action" href={contact.cv} download>
+            {copy.cv}
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v11m0 0 4-4m-4 4-4-4M4 17h12" /></svg>
+        </a>
+    </div>
+</section>
