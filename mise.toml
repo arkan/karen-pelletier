@@ -2,8 +2,8 @@
 node = "22"
 
 [tasks.dev]
-description = "Start development server"
-run = "npm run dev"
+description = "Start development server on 100.79.17.90"
+run = "npm run dev -- --host 100.79.17.90"
 
 [tasks.build]
 description = "Build production site"

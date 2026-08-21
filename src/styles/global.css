@@ -189,6 +189,7 @@ svg {
 }
 
 .site-nav__languages {
+    align-items: center;
     display: flex;
     gap: 0.45rem;
     justify-self: end;
@@ -196,6 +197,10 @@ svg {
 
 .site-nav__languages span[aria-current="true"] {
     color: var(--olive);
+}
+
+.site-nav__languages > span[aria-hidden="true"] {
+    opacity: 0.55;
 }
 
 .site-nav__menu {
@@ -1029,9 +1034,10 @@ svg {
     }
 
     .site-nav__signature,
-    .site-nav__languages a {
+    .site-nav__languages > * {
         align-items: center;
         display: inline-flex;
+        line-height: 1;
         min-height: 44px;
     }
 }
