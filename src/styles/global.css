@@ -1037,6 +1037,15 @@ svg {
         padding: 14px 0;
     }
 
+    .site-nav__links a::after {
+        display: none;
+    }
+
+    .site-nav__links a[aria-current="page"] {
+        border-bottom-color: var(--ink);
+        color: var(--olive);
+    }
+
     .site-nav__links a:last-child {
         border-bottom: 0;
     }

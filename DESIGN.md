@@ -205,7 +205,7 @@ Components feel restrained and evidence-led: each one clarifies position, sequen
 
 ### Sticky Navigation
 
-The 68px navigation is a quiet orientation layer: translucent Warm Paper, a 12px backdrop blur, one Hairline below, uppercase Thin labels, and an underline that grows in 280ms with the expressive easing curve. The current language keeps a fine Warm Ink underline while the alternate language reveals the same line on hover or focus. The signature is concealed over the opening and returns after the current; at 940px the links become a full-width paper menu below the bar.
+The 68px navigation is a quiet orientation layer: translucent Warm Paper, a 12px backdrop blur, one Hairline below, uppercase Thin labels, and an underline that grows in 280ms with the expressive easing curve. The current language keeps a fine Warm Ink underline while the alternate language reveals the same line on hover or focus. The signature is concealed over the opening and returns after the current; at 940px the links become a full-width paper menu below the bar, where the active entry uses an Olive label and a darker version of its existing separator instead of a second underline.
 
 ### Opening Hero + Continuous Wave
 
