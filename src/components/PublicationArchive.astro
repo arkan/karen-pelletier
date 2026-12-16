@@ -1,9 +1,9 @@
 ---
+import PublicationAction from "./PublicationAction.astro";
 import SiteFooter from "./SiteFooter.astro";
 import {
     getProfileCopy,
     getPublicationGroup,
-    isExternalUrl,
     type Language,
     type PublicationGroup,
 } from "../data/profile";
@@ -57,15 +57,11 @@ const groups: PublicationGroup[] = ["scholarly", "workInProgress", "thesis"];
                                         </p>
                                     </div>
                                     {record.link ? (
-                                        <a
-                                            class="text-action"
-                                            href={record.link.href}
-                                            target={isExternalUrl(record.link.href) ? "_blank" : undefined}
-                                            rel={isExternalUrl(record.link.href) ? "noopener noreferrer" : undefined}
-                                        >
-                                            {copy.archive.actions[record.link.kind]}
-                                            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M8 5h7v7" /></svg>
-                                        </a>
+                                        <PublicationAction
+                                            {language}
+                                            link={record.link}
+                                            label={copy.archive.actions[record.link.kind]}
+                                        />
                                     ) : (
                                         <span class="archive-record__no-link">{copy.archive.noLink}</span>
                                     )}

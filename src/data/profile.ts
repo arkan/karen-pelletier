@@ -205,6 +205,11 @@ export const publications: PublicationRecord[] = [
     },
 ];
 
+const publicationActions = {
+    en: { pdf: "Read PDF", article: "Read article" },
+    fr: { pdf: "Lire le PDF", article: "Lire l’article" },
+} as const;
+
 export const profileCopy = {
     en: {
         lang: "en",
@@ -226,7 +231,8 @@ export const profileCopy = {
             pageIndexLabel: "Page index",
             indexTitle: ["Research", "profile"],
         },
-        heroAction: "Explore the research",
+        heroAction: "Explore the profile",
+        opensInNewTab: "opens in a new tab",
         about: {
             label: "01 / About",
             paragraphs: [
@@ -257,10 +263,7 @@ export const profileCopy = {
                 latest: "Latest publication",
                 selected: "Selected publication",
             },
-            actions: {
-                pdf: "Read PDF",
-                article: "Read article",
-            },
+            actions: publicationActions.en,
             viewArchive: "View all publications",
             counts: [
                 ["06", "Scholarly works"],
@@ -294,10 +297,7 @@ export const profileCopy = {
             title: "Publications & scholarly work",
             description: "A complete record of approved publications, current manuscripts and doctoral research.",
             back: "Back to profile",
-            actions: {
-                pdf: "Open PDF",
-                article: "Read article",
-            },
+            actions: publicationActions.en,
             noLink: "Reference only",
             groups: {
                 scholarly: "Scholarly publications",
@@ -326,12 +326,14 @@ export const profileCopy = {
             pageIndexLabel: "Sommaire de la page",
             indexTitle: ["Profil de", "recherche"],
         },
-        heroAction: "Explorer la recherche",
+        heroAction: "Découvrir le profil",
+        opensInNewTab: "ouvre dans un nouvel onglet",
         about: {
             label: "01 / À propos",
             paragraphs: [
-                "Je suis chercheuse en médias sociaux et communication. Mes travaux examinent la manière dont les plateformes numériques transforment les connaissances publiques, la confiance et l’expertise. Je suis titulaire d’un doctorat en sciences sociales, spécialisation communication et médias, de l’Université de Genève. Ma thèse mobilisait les méthodes numériques pour étudier des discussions liées à la santé sur Twitter, Facebook et Instagram, notamment les controverses vaccinales et la visibilité de différents types de cancer.",
-                "Dans le projet UnMiSSeD, j’ai étudié la polarisation des communautés du yoga pendant et après la pandémie de COVID-19, en retraçant la séparation entre positions conspiritualistes et scientistes grâce à l’ethnographie numérique, aux entretiens et à l’analyse des plateformes. Je combine méthodes numériques, analyse visuelle des réseaux, analyse de contenu et approches qualitatives et quantitatives.",
+                "Karen Pelletier est chercheuse postdoctorale au Département d’études des médias de l’Université d’Amsterdam. Elle bénéficie d’une bourse Postdoc.Mobility du Fonds national suisse (FNS). Ses recherches actuelles portent sur la manière dont l’IA générative transforme le travail créatif et les industries culturelles. À partir du cas des illustratrices et illustrateurs professionnels, elle étudie comment les débats européens sur la gouvernance de l’IA et les droits des créateurs rejoignent les pratiques des artistes qui utilisent l’IA générative, en négocient les usages ou y résistent dans des économies créatives façonnées par les plateformes et la culture de l’influence.",
+                "Ses recherches portent aussi sur les théories du complot et la conspiritualité. Elle s’intéresse en particulier à la manière dont les fonctionnalités et les infrastructures des plateformes façonnent leur émergence, leur circulation et leur transformation. Ses travaux antérieurs portaient sur les questions de santé dans les médias sociaux. Dans sa thèse de doctorat, elle s’est appuyée sur les débats autour de la vaccination sur Twitter et sur les contenus liés au cancer sur Facebook et Instagram pour analyser les relations réciproques entre les phénomènes sociaux, les fonctionnalités des plateformes et les pratiques des utilisateurs.",
+                "Elle est titulaire d’un doctorat en sciences sociales, spécialisation communication et médias, de l’Université de Genève. Ses travaux mobilisent les méthodes numériques, la cartographie des controverses, l’ethnographie numérique, l’analyse visuelle des réseaux, l’analyse de contenu et des approches quali-quantitatives.",
             ],
             portraitAlt: "Portrait de Karen Pelletier",
             portraitCaption: "Profil académique",
@@ -356,10 +358,7 @@ export const profileCopy = {
                 latest: "Dernière publication",
                 selected: "Publication sélectionnée",
             },
-            actions: {
-                pdf: "Lire le PDF",
-                article: "Lire l’article",
-            },
+            actions: publicationActions.fr,
             viewArchive: "Voir toutes les publications",
             counts: [
                 ["06", "Travaux scientifiques"],
@@ -393,10 +392,7 @@ export const profileCopy = {
             title: "Publications et travaux scientifiques",
             description: "Le relevé complet des publications approuvées, des manuscrits en cours et de la recherche doctorale.",
             back: "Retour au profil",
-            actions: {
-                pdf: "Ouvrir le PDF",
-                article: "Lire l’article",
-            },
+            actions: publicationActions.fr,
             noLink: "Référence uniquement",
             groups: {
                 scholarly: "Publications scientifiques",

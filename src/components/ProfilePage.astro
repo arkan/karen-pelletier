@@ -1,12 +1,12 @@
 ---
 import OpeningHero from "./OpeningHero.astro";
+import PublicationAction from "./PublicationAction.astro";
 import ContactSection from "./ContactSection.astro";
 import SiteFooter from "./SiteFooter.astro";
 import {
     contact,
     getFeaturedPublications,
     getProfileCopy,
-    isExternalUrl,
     type Language,
 } from "../data/profile";
 
@@ -86,15 +86,11 @@ const archivePath = language === "fr" ? "/fr/publications/" : "/publications/";
                             </p>
                         </div>
                         {publication.link && (
-                            <a
-                                class="text-action"
-                                href={publication.link.href}
-                                target={isExternalUrl(publication.link.href) ? "_blank" : undefined}
-                                rel={isExternalUrl(publication.link.href) ? "noopener noreferrer" : undefined}
-                            >
-                                {copy.publicationSelection.actions[publication.link.kind]}
-                                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M8 5h7v7" /></svg>
-                            </a>
+                            <PublicationAction
+                                {language}
+                                link={publication.link}
+                                label={copy.publicationSelection.actions[publication.link.kind]}
+                            />
                         )}
                     </article>
                 ))}

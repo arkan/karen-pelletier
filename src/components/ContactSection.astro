@@ -6,7 +6,7 @@ interface Props {
 }
 
 const { language } = Astro.props;
-const copy = getProfileCopy(language).contact;
+const { contact: copy, opensInNewTab } = getProfileCopy(language);
 const [emailName, emailDomain] = contact.email.split("@");
 ---
 
@@ -26,8 +26,9 @@ const [emailName, emailDomain] = contact.email.split("@");
     </a>
 
     <div class="contact-section__links" data-reveal>
-        <a class="text-action" href={contact.linkedin} rel="me">
+        <a class="text-action" href={contact.linkedin} target="_blank" rel="me noopener noreferrer">
             {copy.linkedin}
+            <span class="sr-only"> ({opensInNewTab})</span>
             <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M8 5h7v7" /></svg>
         </a>
         <a class="text-action" href={contact.cv} download>

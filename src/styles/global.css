@@ -105,6 +105,15 @@ svg {
     border-radius: 999px;
 }
 
+.sr-only {
+    clip-path: inset(50%);
+    height: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+}
+
 .skip-link {
     background: var(--olive-dark);
     color: var(--light);
@@ -299,6 +308,10 @@ svg {
 
     .archive-link:hover svg,
     .text-action:hover svg {
+        transform: translateX(4px);
+    }
+
+    .text-action[target="_blank"]:hover svg {
         transform: translate(3px, -3px);
     }
 
@@ -909,10 +922,20 @@ svg {
 }
 
 .not-found h1 {
-    font-size: clamp(3.5rem, 8vw, 8rem);
-    line-height: 0.92;
+    font-size: clamp(2.25rem, 8vw, 8rem);
+    line-height: 1.05;
     margin: 36px 0 0;
-    max-width: 10ch;
+}
+
+.not-found__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px 40px;
+    margin-top: 48px;
+}
+
+.not-found__links .archive-link {
+    margin-top: 0;
 }
 
 .motion-ready [data-reveal] {

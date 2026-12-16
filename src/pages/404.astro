@@ -3,8 +3,8 @@ import Layout from "../layouts/Layout.astro";
 ---
 
 <Layout
-    title="Page not found · Karen Pelletier"
-    description="The requested page could not be found."
+    title="Page not found · Page introuvable · Karen Pelletier"
+    description="Return to Karen Pelletier’s profile. Retour au profil de Karen Pelletier."
     language="en"
     page="plain"
     canonicalPath="/404.html"
@@ -13,10 +13,16 @@ import Layout from "../layouts/Layout.astro";
 >
     <main id="main-content" class="not-found">
         <p>404</p>
-        <h1>That page has moved beyond the current.</h1>
-        <a class="archive-link" href="/">
-            Return to the profile
-            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m0 0-5-5m5 5-5 5" /></svg>
-        </a>
+        <h1>Page not found<br /><span lang="fr">Page introuvable</span></h1>
+        <div class="not-found__links">
+            <a class="archive-link" href="/">
+                English profile
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m0 0-5-5m5 5-5 5" /></svg>
+            </a>
+            <a class="archive-link" href="/fr/" lang="fr">
+                Profil en français
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m0 0-5-5m5 5-5 5" /></svg>
+            </a>
+        </div>
     </main>
 </Layout>

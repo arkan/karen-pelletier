@@ -1,0 +1,26 @@
+---
+import { getProfileCopy, isExternalUrl, type Language, type PublicationLink } from "../data/profile";
+
+interface Props {
+    link: PublicationLink;
+    language: Language;
+    label: string;
+}
+
+const { link, language, label } = Astro.props;
+const copy = getProfileCopy(language);
+const external = isExternalUrl(link.href);
+---
+
+<a
+    class="text-action"
+    href={link.href}
+    target={external ? "_blank" : undefined}
+    rel={external ? "noopener noreferrer" : undefined}
+>
+    {label}
+    {external && <span class="sr-only"> ({copy.opensInNewTab})</span>}
+    <svg viewBox="0 0 20 20" aria-hidden="true">
+        <path d={external ? "M5 15 15 5M8 5h7v7" : "M4 10h12m0 0-5-5m5 5-5 5"} />
+    </svg>
+</a>
