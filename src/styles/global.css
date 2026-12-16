@@ -544,9 +544,13 @@ svg {
     border-top: 1px solid var(--ink);
     display: grid;
     gap: clamp(28px, 5vw, 74px);
-    grid-template-columns: auto 1fr auto;
+    grid-template-columns: 0.42fr 2fr auto;
     margin-top: 0;
     padding: 32px 0;
+}
+
+.featured-publication + .featured-publication {
+    border-top: 0;
 }
 
 .featured-publication__date {

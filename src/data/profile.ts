@@ -1,5 +1,12 @@
 export type Language = "en" | "fr";
 export type PublicationGroup = "scholarly" | "workInProgress" | "thesis";
+export type PublicationLinkKind = "pdf" | "article";
+export type FeaturedRole = "latest" | "selected";
+
+export interface PublicationLink {
+    kind: PublicationLinkKind;
+    href: string;
+}
 
 type LocalizedText = Record<Language, string>;
 
@@ -13,7 +20,8 @@ export interface PublicationRecord {
     type: LocalizedText;
     status: LocalizedText;
     source?: string;
-    href?: string;
+    link?: PublicationLink;
+    featured?: FeaturedRole;
 }
 
 export const contact = {
@@ -91,7 +99,11 @@ export const publications: PublicationRecord[] = [
             fr: "Publié",
         },
         source: "Health & New Media Research, 5(2), 190–219.",
-        href: "/documents/HNMR_vol5_no2_03.pdf",
+        link: {
+            kind: "pdf",
+            href: "/documents/HNMR_vol5_no2_03.pdf",
+        },
+        featured: "selected",
     },
     {
         id: "media-digital-traces",
@@ -226,8 +238,14 @@ export const profileCopy = {
         },
         publicationSelection: {
             label: "03 / Publications",
-            selected: "Selected publication",
-            readPdf: "Read PDF",
+            badges: {
+                latest: "Latest publication",
+                selected: "Selected publication",
+            },
+            actions: {
+                pdf: "Read PDF",
+                article: "Read article",
+            },
             viewArchive: "View all publications",
             counts: [
                 ["06", "Scholarly works"],
@@ -261,7 +279,10 @@ export const profileCopy = {
             title: "Publications & scholarly work",
             description: "A complete record of approved publications, current manuscripts and doctoral research.",
             back: "Back to profile",
-            openPdf: "Open PDF",
+            actions: {
+                pdf: "Open PDF",
+                article: "Read article",
+            },
             noLink: "Reference only",
             groups: {
                 scholarly: "Scholarly publications",
@@ -316,8 +337,14 @@ export const profileCopy = {
         },
         publicationSelection: {
             label: "03 / Publications",
-            selected: "Publication sélectionnée",
-            readPdf: "Lire le PDF",
+            badges: {
+                latest: "Dernière publication",
+                selected: "Publication sélectionnée",
+            },
+            actions: {
+                pdf: "Lire le PDF",
+                article: "Lire l’article",
+            },
             viewArchive: "Voir toutes les publications",
             counts: [
                 ["06", "Travaux scientifiques"],
@@ -351,7 +378,10 @@ export const profileCopy = {
             title: "Publications et travaux scientifiques",
             description: "Le relevé complet des publications approuvées, des manuscrits en cours et de la recherche doctorale.",
             back: "Retour au profil",
-            openPdf: "Ouvrir le PDF",
+            actions: {
+                pdf: "Ouvrir le PDF",
+                article: "Lire l’article",
+            },
             noLink: "Référence uniquement",
             groups: {
                 scholarly: "Publications scientifiques",
@@ -372,6 +402,15 @@ export function getPublicationGroup(group: PublicationGroup) {
         .sort((a, b) => b.sortOrder - a.sortOrder);
 }
 
-export function getFeaturedPublication() {
-    return publications.find((publication) => publication.id === "cancer-types")!;
+export function isExternalUrl(href: string): boolean {
+    return /^https?:\/\//.test(href);
+}
+
+export function getFeaturedPublications(): (PublicationRecord & { featured: FeaturedRole })[] {
+    return publications
+        .filter(
+            (publication): publication is PublicationRecord & { featured: FeaturedRole } =>
+                publication.featured !== undefined,
+        )
+        .sort((a, b) => b.sortOrder - a.sortOrder);
 }

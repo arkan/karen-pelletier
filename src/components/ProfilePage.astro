@@ -4,8 +4,9 @@ import ContactSection from "./ContactSection.astro";
 import SiteFooter from "./SiteFooter.astro";
 import {
     contact,
-    getFeaturedPublication,
+    getFeaturedPublications,
     getProfileCopy,
+    isExternalUrl,
     type Language,
 } from "../data/profile";
 
@@ -15,7 +16,7 @@ interface Props {
 
 const { language } = Astro.props;
 const copy = getProfileCopy(language);
-const featuredPublication = getFeaturedPublication();
+const featuredPublications = getFeaturedPublications();
 const archivePath = language === "fr" ? "/fr/publications/" : "/publications/";
 ---
 
@@ -71,21 +72,32 @@ const archivePath = language === "fr" ? "/fr/publications/" : "/publications/";
 
             <section class="profile-section publications-section" id="publications">
                 <h2 class="section-label" data-reveal>{copy.publicationSelection.label}</h2>
-                <article class="featured-publication" data-reveal>
-                    <div class="featured-publication__date">
-                        <strong>{featuredPublication.displayDate}</strong>
-                        <span>{copy.publicationSelection.selected}</span>
-                    </div>
-                    <div>
-                        <p class="record-meta">{featuredPublication.type[language]} · {featuredPublication.status[language]}</p>
-                        <h3>{featuredPublication.title}</h3>
-                        <p class="record-source">{featuredPublication.authors} · {featuredPublication.source}</p>
-                    </div>
-                    <a class="text-action" href={featuredPublication.href}>
-                        {copy.publicationSelection.readPdf}
-                        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M8 5h7v7" /></svg>
-                    </a>
-                </article>
+                {featuredPublications.map((publication) => (
+                    <article class="featured-publication" data-reveal>
+                        <div class="featured-publication__date">
+                            <strong>{publication.displayDate}</strong>
+                            <span>{copy.publicationSelection.badges[publication.featured]}</span>
+                        </div>
+                        <div>
+                            <p class="record-meta">{publication.type[language]} · {publication.status[language]}</p>
+                            <h3>{publication.title}</h3>
+                            <p class="record-source">
+                                {publication.authors}{publication.source ? ` · ${publication.source}` : ""}
+                            </p>
+                        </div>
+                        {publication.link && (
+                            <a
+                                class="text-action"
+                                href={publication.link.href}
+                                target={isExternalUrl(publication.link.href) ? "_blank" : undefined}
+                                rel={isExternalUrl(publication.link.href) ? "noopener noreferrer" : undefined}
+                            >
+                                {copy.publicationSelection.actions[publication.link.kind]}
+                                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M8 5h7v7" /></svg>
+                            </a>
+                        )}
+                    </article>
+                ))}
                 <div class="publication-counts" data-line-reveal>
                     {copy.publicationSelection.counts.map(([count, label]) => (
                         <p><strong>{count}</strong><span>{label}</span></p>
