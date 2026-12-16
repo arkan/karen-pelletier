@@ -240,7 +240,6 @@ export const profileCopy = {
                 "She holds a PhD in Social Sciences, specialising in Communication and Media Studies, from the University of Geneva. Her work draws on digital methods, controversy mapping, digital ethnography, visual network analysis, content analysis, and quali-quantitative approaches.",
             ],
             portraitAlt: "Portrait of Karen Pelletier",
-            portraitCaption: "Academic profile",
         },
         research: {
             paragraphs: [
@@ -331,7 +330,6 @@ export const profileCopy = {
                 "Elle est titulaire d’un doctorat en sciences sociales, spécialisation communication et médias, de l’Université de Genève. Ses travaux mobilisent les méthodes numériques, la cartographie des controverses, l’ethnographie numérique, l’analyse visuelle des réseaux, l’analyse de contenu et des approches quali-quantitatives.",
             ],
             portraitAlt: "Portrait de Karen Pelletier",
-            portraitCaption: "Profil académique",
         },
         research: {
             paragraphs: [
