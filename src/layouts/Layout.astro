@@ -43,9 +43,8 @@ const description = Astro.props.description ?? copy.description;
         <slot />
 
         <script>
-            document.documentElement.classList.add("motion-ready");
-            const navigation = document.querySelector("[data-site-navigation]");
-            const menuToggle = document.querySelector("[data-menu-toggle]");
+            const navigation = document.querySelector<HTMLElement>("[data-site-navigation]");
+            const menuToggle = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
             const menu = document.querySelector("[data-navigation-links]");
             const opening = document.querySelector("[data-opening]");
             const wave = document.querySelector("[data-opening-wave]");
@@ -53,7 +52,7 @@ const description = Astro.props.description ?? copy.description;
             const alternateLanguageLink = document.querySelector("[data-language-alternate]");
 
             function setMenu(open: boolean) {
-                if (!(menuToggle instanceof HTMLButtonElement) || !(menu instanceof HTMLElement)) return;
+                if (!menuToggle || !menu || menu.classList.contains("is-open") === open) return;
                 menuToggle.setAttribute("aria-expanded", String(open));
                 menu.classList.toggle("is-open", open);
                 const label = menuToggle.querySelector("[data-menu-label]");
@@ -68,8 +67,15 @@ const description = Astro.props.description ?? copy.description;
                 setMenu(menuToggle.getAttribute("aria-expanded") !== "true");
             });
             menu?.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setMenu(false)));
+            navigation?.addEventListener("focusout", (event) => {
+                if (event.relatedTarget instanceof Node && navigation.contains(event.relatedTarget)) return;
+                setMenu(false);
+            });
             window.addEventListener("keydown", (event) => {
-                if (event.key === "Escape") setMenu(false);
+                if (event.key !== "Escape" || !menu?.classList.contains("is-open")) return;
+                const focusInMenu = menu.contains(document.activeElement);
+                setMenu(false);
+                if (focusInMenu) menuToggle?.focus();
             });
 
             function updateAlternateLanguageTarget() {
@@ -126,6 +132,7 @@ const description = Astro.props.description ?? copy.description;
             document.querySelectorAll("[data-reveal], [data-line-reveal]").forEach((element) => {
                 revealObserver.observe(element);
             });
+            document.documentElement.classList.add("motion-ready");
         </script>
     </body>
 </html>

@@ -43,6 +43,10 @@ html {
     scroll-padding-top: var(--nav-height);
 }
 
+html:has(:focus-visible) {
+    scroll-behavior: auto;
+}
+
 body {
     background: var(--paper);
     color: var(--ink);
@@ -84,6 +88,7 @@ svg {
 :focus-visible {
     outline: 2px solid var(--focus-ring, var(--olive-dark));
     outline-offset: 5px;
+    scroll-margin-block: 7px;
 }
 
 ::-webkit-scrollbar {
@@ -200,7 +205,7 @@ svg {
 }
 
 .site-nav__languages span[aria-current="true"] {
-    color: var(--olive);
+    color: var(--olive-dark);
 }
 
 .site-nav__languages span[aria-current="true"]::after {
@@ -287,17 +292,23 @@ svg {
     width: 18px;
 }
 
-.opening__action:hover svg {
-    transform: translateY(4px);
-}
+@media (prefers-reduced-motion: no-preference) {
+    .opening__action:hover svg {
+        transform: translateY(4px);
+    }
 
-.archive-link:hover svg,
-.text-action:hover svg {
-    transform: translate(3px, -3px);
-}
+    .archive-link:hover svg,
+    .text-action:hover svg {
+        transform: translate(3px, -3px);
+    }
 
-.archive-opening__back:hover svg {
-    transform: translateX(-4px);
+    .text-action[download]:hover svg {
+        transform: translateY(3px);
+    }
+
+    .archive-opening__back:hover svg {
+        transform: translateX(-4px);
+    }
 }
 
 .opening__wave {
@@ -726,10 +737,6 @@ svg {
     padding-top: 22px;
 }
 
-.contact-section__links .text-action:last-child:hover svg {
-    transform: translateY(3px);
-}
-
 .site-footer {
     --focus-ring: var(--light);
     align-items: center;
@@ -914,25 +921,22 @@ svg {
     transition: opacity 620ms ease, transform 760ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.motion-ready [data-reveal].is-visible {
-    opacity: 1;
-    transform: translateY(0);
-}
-
 .motion-ready [data-line-reveal] {
-    clip-path: inset(0 100% 0 0);
     opacity: 0;
-    transition: clip-path 840ms cubic-bezier(0.22, 1, 0.36, 1), opacity 520ms ease;
+    transform: translateX(-8px);
+    transition: opacity 520ms ease, transform 840ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.motion-ready [data-reveal].is-visible,
 .motion-ready [data-line-reveal].is-visible {
-    clip-path: inset(0);
     opacity: 1;
+    transform: none;
 }
 
+.motion-ready [data-reveal]:focus-within,
 .motion-ready [data-line-reveal]:focus-within {
-    clip-path: inset(0);
     opacity: 1;
+    transform: none;
     transition: none;
 }
 
@@ -1224,7 +1228,6 @@ svg {
 
     .motion-ready [data-reveal],
     .motion-ready [data-line-reveal] {
-        clip-path: none;
         opacity: 1;
         transform: none;
     }

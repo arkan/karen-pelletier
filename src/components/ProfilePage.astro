@@ -80,7 +80,7 @@ const archivePath = language === "fr" ? "/fr/publications/" : "/publications/";
                         </div>
                         <div>
                             <p class="record-meta">{publication.type[language]} · {publication.status[language]}</p>
-                            <h3>{publication.title}</h3>
+                            <h3 lang={publication.titleLang !== language ? publication.titleLang : undefined}>{publication.title}</h3>
                             <p class="record-source">
                                 {publication.authors}{publication.source ? ` · ${publication.source}` : ""}
                             </p>

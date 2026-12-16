@@ -51,7 +51,7 @@ const groups: PublicationGroup[] = ["scholarly", "workInProgress", "thesis"];
                                     </div>
                                     <div>
                                         <p class="record-meta">{record.type[language]}</p>
-                                        <h3>{record.title}</h3>
+                                        <h3 lang={record.titleLang !== language ? record.titleLang : undefined}>{record.title}</h3>
                                         <p class="record-source">
                                             {record.authors}{record.source ? ` · ${record.source}` : ""}
                                         </p>

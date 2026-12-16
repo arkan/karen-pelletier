@@ -17,6 +17,7 @@ export interface PublicationRecord {
     sortOrder: number;
     authors: string;
     title: string;
+    titleLang: Language;
     type: LocalizedText;
     status: LocalizedText;
     source?: string;
@@ -39,6 +40,7 @@ export const publications: PublicationRecord[] = [
         sortOrder: 2027,
         authors: "Pelletier, K. & Venturini, T.",
         title: "The Great Yoga Split: Conspiritualism and the Crisis of Expertise",
+        titleLang: "en",
         type: {
             en: "Peer-reviewed article",
             fr: "Article évalué par les pairs",
@@ -56,6 +58,7 @@ export const publications: PublicationRecord[] = [
         sortOrder: 2026,
         authors: "Pelletier, K.",
         title: "Covid-19, vaccines, and controversies on Twitter: A study of ‘anti-anti-vaxxers’",
+        titleLang: "en",
         type: {
             en: "Peer-reviewed article",
             fr: "Article évalué par les pairs",
@@ -78,6 +81,7 @@ export const publications: PublicationRecord[] = [
         sortOrder: 2022,
         authors: "Zimmerli, V. & Pelletier, K.",
         title: "Social Network Health Interventions",
+        titleLang: "en",
         type: {
             en: "Book chapter",
             fr: "Chapitre d’ouvrage",
@@ -95,6 +99,7 @@ export const publications: PublicationRecord[] = [
         sortOrder: 2021,
         authors: "Pelletier, K. & Zimmerli, V.",
         title: "Cancer Types: Their Social Media Coverage, Incidence and Distortion in French-Speaking Countries of the West",
+        titleLang: "en",
         type: {
             en: "Peer-reviewed article",
             fr: "Article évalué par les pairs",
@@ -117,6 +122,7 @@ export const publications: PublicationRecord[] = [
         sortOrder: 2018.2,
         authors: "Pelletier, K., Baudrillart, M., Zimmerli, V. & Badillo, P.-Y.",
         title: "Traces médiatiques et traces numériques : le cas de la prévention et du contrôle des infections dans le monde francophone",
+        titleLang: "fr",
         type: {
             en: "Conference proceedings",
             fr: "Actes de colloque",
@@ -134,6 +140,7 @@ export const publications: PublicationRecord[] = [
         sortOrder: 2018.1,
         authors: "Baudrillart, M., Pelletier, K., Zimmerli, V. & Badillo, P.-Y.",
         title: "Identification et typologie des e-influenceurs : analyse des flux d’information sur Twitter dans le domaine de la prévention en santé",
+        titleLang: "fr",
         type: {
             en: "Conference proceedings",
             fr: "Actes de colloque",
@@ -151,6 +158,7 @@ export const publications: PublicationRecord[] = [
         sortOrder: 2,
         authors: "Pelletier, K., Tuters, M. & Venturini, T.",
         title: "From Counterculture to Platform Culture: Vernacular Conspirituality in the Age of Recommendation Algorithms",
+        titleLang: "en",
         type: {
             en: "Manuscript",
             fr: "Manuscrit",
@@ -167,6 +175,7 @@ export const publications: PublicationRecord[] = [
         sortOrder: 1,
         authors: "Pelletier, K.",
         title: "Scientometric Mapping of Health and Social Media Platform Research",
+        titleLang: "en",
         type: {
             en: "Manuscript",
             fr: "Manuscrit",
@@ -183,6 +192,7 @@ export const publications: PublicationRecord[] = [
         sortOrder: 2023,
         authors: "Pelletier, K.",
         title: "Sociology and Digital Methods: The Case of Health on Social Media",
+        titleLang: "en",
         type: {
             en: "Doctoral thesis",
             fr: "Thèse de doctorat",
