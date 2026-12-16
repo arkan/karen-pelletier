@@ -428,7 +428,7 @@ svg {
 .about-section__copy {
     display: grid;
     gap: 1.5rem;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
 }
 
 .about-section__copy p,
