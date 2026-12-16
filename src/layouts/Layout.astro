@@ -49,7 +49,6 @@ const description = Astro.props.description ?? copy.description;
             const opening = document.querySelector("[data-opening]");
             const wave = document.querySelector("[data-opening-wave]");
             const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-            const alternateLanguageLink = document.querySelector("[data-language-alternate]");
 
             function setMenu(open: boolean) {
                 if (!menuToggle || !menu || menu.classList.contains("is-open") === open) return;
@@ -78,28 +77,43 @@ const description = Astro.props.description ?? copy.description;
                 if (focusInMenu) menuToggle?.focus();
             });
 
-            function updateAlternateLanguageTarget() {
-                if (!(alternateLanguageLink instanceof HTMLAnchorElement)) return;
-                const basePath = alternateLanguageLink.dataset.alternatePath;
-                if (!basePath) return;
+            const sections = Array.from(document.querySelectorAll(".profile-section[id], .archive-group[id]"));
+            const sectionLinks = document.querySelectorAll<HTMLAnchorElement>(
+                '.section-index a, [data-navigation-links] a[href^="#"]',
+            );
+            const alternateLanguageLink = document.querySelector<HTMLAnchorElement>("[data-language-alternate]");
+            const alternatePath = alternateLanguageLink?.getAttribute("href");
+            let currentSection: Element | undefined;
 
-                const contactSection = document.getElementById("contact");
-                const viewportMiddle = window.innerHeight / 2;
-                const contactBounds = contactSection?.getBoundingClientRect();
-                const contactIsCurrent = document.body.dataset.page === "home"
-                    && contactBounds
-                    && contactBounds.top <= viewportMiddle
-                    && contactBounds.bottom >= viewportMiddle;
+            function getCurrentSection() {
+                const atEnd = Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight;
+                if (!atEnd) {
+                    return sections.findLast((element) => element.getBoundingClientRect().top <= window.innerHeight / 2);
+                }
 
-                alternateLanguageLink.href = contactIsCurrent ? `${basePath}#contact` : basePath;
+                const target = sections.find((element) => element.matches(":target"));
+                if (target && navigation && Math.round(target.getBoundingClientRect().top) >= navigation.offsetHeight) {
+                    return target;
+                }
+                return sections.at(-1);
             }
 
-            alternateLanguageLink?.addEventListener("pointerenter", updateAlternateLanguageTarget);
-            alternateLanguageLink?.addEventListener("focus", updateAlternateLanguageTarget);
-            alternateLanguageLink?.addEventListener("click", updateAlternateLanguageTarget);
+            function updateCurrentSection() {
+                const section = getCurrentSection();
+                if (section === currentSection) return;
+                currentSection = section;
+
+                const hash = section ? `#${section.id}` : "";
+                sectionLinks.forEach((link) => {
+                    if (link.hash === hash) link.setAttribute("aria-current", "location");
+                    else link.removeAttribute("aria-current");
+                });
+                if (alternateLanguageLink && alternatePath) alternateLanguageLink.href = alternatePath + hash;
+            }
 
             let frameRequested = false;
-            function updateOpening() {
+            function updatePage() {
+                updateCurrentSection();
                 if (opening instanceof HTMLElement && navigation instanceof HTMLElement) {
                     const threshold = Math.max(opening.offsetTop + opening.offsetHeight - 96, 0);
                     navigation.classList.toggle("is-past-hero", window.scrollY >= threshold);
@@ -111,13 +125,17 @@ const description = Astro.props.description ?? copy.description;
                 frameRequested = false;
             }
 
-            if (opening) {
-                updateOpening();
-                window.addEventListener("scroll", () => {
-                    if (frameRequested) return;
-                    frameRequested = true;
-                    window.requestAnimationFrame(updateOpening);
-                }, { passive: true });
+            function requestUpdate() {
+                if (frameRequested) return;
+                frameRequested = true;
+                window.requestAnimationFrame(updatePage);
+            }
+
+            if (sections.length) {
+                updatePage();
+                window.addEventListener("scroll", requestUpdate, { passive: true });
+                window.addEventListener("resize", requestUpdate);
+                window.addEventListener("hashchange", requestUpdate);
             }
 
             const revealObserver = new IntersectionObserver((entries) => {
