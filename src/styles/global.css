@@ -492,6 +492,11 @@ main :focus-visible,
     max-width: 850px;
 }
 
+.about-section__content--no-portrait {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 680px;
+}
+
 .about-section__copy {
     display: grid;
     gap: 1.5rem;

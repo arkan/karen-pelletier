@@ -9,6 +9,7 @@ import {
     getProfileCopy,
     type Language,
 } from "../data/profile";
+import { siteSettings } from "../data/settings";
 
 interface Props {
     language: Language;
@@ -36,19 +37,26 @@ const archivePath = language === "fr" ? "/fr/publications/" : "/publications/";
         <div class="profile-stream">
             <section class="profile-section about-section" id="about">
                 <h2 class="section-label" data-reveal><span>01</span> {copy.navigation.about}</h2>
-                <div class="about-section__content">
+                <div
+                    class:list={[
+                        "about-section__content",
+                        { "about-section__content--no-portrait": !siteSettings.showPortrait },
+                    ]}
+                >
                     <div class="about-section__copy" data-reveal>
                         {copy.about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
                     </div>
-                    <figure class="about-section__portrait" data-reveal>
-                        <img
-                            src={contact.portrait}
-                            width="222"
-                            height="300"
-                            loading="lazy"
-                            alt={copy.about.portraitAlt}
-                        />
-                    </figure>
+                    {siteSettings.showPortrait && (
+                        <figure class="about-section__portrait" data-reveal>
+                            <img
+                                src={contact.portrait}
+                                width="222"
+                                height="300"
+                                loading="lazy"
+                                alt={copy.about.portraitAlt}
+                            />
+                        </figure>
+                    )}
                 </div>
             </section>
 

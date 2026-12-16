@@ -1,6 +1,7 @@
 ---
 import siteData from "../data/siteData.json";
 import type { Language } from "../data/profile";
+import { siteSettings } from "../data/settings";
 
 interface Props {
     title: string;
@@ -24,7 +25,9 @@ const canonicalUrl = new URL(canonicalPath, Astro.site);
 const alternateUrl = new URL(alternatePath, Astro.site);
 const englishUrl = language === "en" ? canonicalUrl : alternateUrl;
 const frenchUrl = language === "fr" ? canonicalUrl : alternateUrl;
-const imageUrl = new URL(siteData.image.src, Astro.site);
+const imageUrl = siteSettings.showPortrait
+    ? new URL(siteData.image.src, Astro.site)
+    : undefined;
 const locale = language === "fr" ? "fr_FR" : "en_US";
 const alternateLocale = language === "fr" ? "en_US" : "fr_FR";
 const structuredData = {
@@ -32,7 +35,7 @@ const structuredData = {
     "@type": "Person",
     name: siteData.author,
     url: new URL("/", Astro.site).toString(),
-    image: imageUrl.toString(),
+    ...(imageUrl ? { image: imageUrl.toString() } : {}),
     jobTitle: language === "fr"
         ? "Chercheuse en médias sociaux et communication"
         : siteData.description,
@@ -68,15 +71,19 @@ const structuredData = {
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:locale" content={locale} />
     <meta property="og:locale:alternate" content={alternateLocale} />
-    <meta property="og:image" content={imageUrl} />
-    <meta property="og:image:width" content="222" />
-    <meta property="og:image:height" content="300" />
-    <meta property="og:image:alt" content={siteData.image.alt} />
+    {imageUrl && (
+        <>
+            <meta property="og:image" content={imageUrl} />
+            <meta property="og:image:width" content="222" />
+            <meta property="og:image:height" content="300" />
+            <meta property="og:image:alt" content={siteData.image.alt} />
+        </>
+    )}
 
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={imageUrl} />
+    {imageUrl && <meta name="twitter:image" content={imageUrl} />}
 
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 </head>
