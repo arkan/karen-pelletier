@@ -55,16 +55,21 @@ export const publications: PublicationRecord[] = [
         displayDate: "2026",
         sortOrder: 2026,
         authors: "Pelletier, K.",
-        title: "Covid-19, Vaccines and Controversies on Twitter",
+        title: "Covid-19, vaccines, and controversies on Twitter: A study of ‘anti-anti-vaxxers’",
         type: {
             en: "Peer-reviewed article",
             fr: "Article évalué par les pairs",
         },
         status: {
-            en: "Forthcoming",
-            fr: "À paraître",
+            en: "Published",
+            fr: "Publié",
         },
-        source: "Journal of Digital Social Research",
+        source: "Journal of Digital Social Research, 8(2), 36–63.",
+        link: {
+            kind: "article",
+            href: "https://publicera.kb.se/jdsr/article/view/51865",
+        },
+        featured: "latest",
     },
     {
         id: "social-network-health-interventions",
