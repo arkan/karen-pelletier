@@ -34,8 +34,7 @@ const archivePath = language === "fr" ? "/fr/publications/" : "/publications/";
 
         <div class="profile-stream">
             <section class="profile-section about-section" id="about">
-                <p class="section-label" data-reveal>{copy.about.label}</p>
-                <h2 data-reveal>{copy.about.heading}</h2>
+                <h2 class="section-label" data-reveal>{copy.about.label}</h2>
                 <div class="about-section__content">
                     <div class="about-section__copy" data-reveal>
                         {copy.about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
@@ -54,8 +53,7 @@ const archivePath = language === "fr" ? "/fr/publications/" : "/publications/";
             </section>
 
             <section class="profile-section research-section" id="research">
-                <p class="section-label" data-reveal>{copy.research.label}</p>
-                <h2 data-reveal>{copy.research.heading}</h2>
+                <h2 class="section-label" data-reveal>{copy.research.label}</h2>
                 <div class="research-section__copy" data-reveal>
                     {copy.research.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
                 </div>
@@ -72,8 +70,7 @@ const archivePath = language === "fr" ? "/fr/publications/" : "/publications/";
             </section>
 
             <section class="profile-section publications-section" id="publications">
-                <p class="section-label" data-reveal>{copy.publicationSelection.label}</p>
-                <h2 data-reveal>{copy.publicationSelection.heading}</h2>
+                <h2 class="section-label" data-reveal>{copy.publicationSelection.label}</h2>
                 <article class="featured-publication" data-reveal>
                     <div class="featured-publication__date">
                         <strong>{featuredPublication.displayDate}</strong>
@@ -101,8 +98,7 @@ const archivePath = language === "fr" ? "/fr/publications/" : "/publications/";
             </section>
 
             <section class="profile-section teaching-section" id="teaching">
-                <p class="section-label" data-reveal>{copy.teaching.label}</p>
-                <h2 data-reveal>{copy.teaching.heading}</h2>
+                <h2 class="section-label" data-reveal>{copy.teaching.label}</h2>
                 <ol class="course-list" data-reveal>
                     {copy.teaching.courses.map((course) => <li>{course}</li>)}
                 </ol>

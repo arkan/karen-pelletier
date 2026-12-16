@@ -202,7 +202,6 @@ export const profileCopy = {
         heroAction: "Explore the research",
         about: {
             label: "01 / About",
-            heading: "I study how digital platforms shape public knowledge.",
             paragraphs: [
                 "I am a social media and communication researcher whose work examines how digital platforms reshape public knowledge, trust and expertise. I hold a PhD in Social Sciences, specialising in Communication and Media Studies, from the University of Geneva. My doctoral research used digital methods to study health-related conversations on Twitter, Facebook and Instagram, including vaccination controversies and the visibility of different cancer types.",
                 "In the UnMiSSeD project, I investigated how yoga communities polarised during and after the COVID-19 pandemic, tracing the split between conspiritualist and scientistic positions through digital ethnography, interviews and platform analysis. Across these projects, I combine digital methods, visual network analysis, content analysis and qualitative–quantitative approaches.",
@@ -212,7 +211,6 @@ export const profileCopy = {
         },
         research: {
             label: "02 / Research",
-            heading: "UnMiSSeD / The Great Yoga Split",
             paragraphs: [
                 "Within UnMiSSeD—Understanding Misinformation and Science in Societal Debates—I studied the polarisation of yoga communities during the COVID-19 pandemic. The project follows how a split between conspiritualist and scientistic positions emerged and evolved after the crisis.",
                 "Through digital ethnography, interviews with influencers, audiences and yoga teachers, and platform analysis, the research traces four trajectories in the post-pandemic reconfiguration of trust toward expert institutions.",
@@ -227,7 +225,6 @@ export const profileCopy = {
         },
         publicationSelection: {
             label: "03 / Publications",
-            heading: "Research becomes a record.",
             selected: "Selected publication",
             readPdf: "Read PDF",
             viewArchive: "View all publications",
@@ -239,7 +236,6 @@ export const profileCopy = {
         },
         teaching: {
             label: "04 / Teaching · 2024—2026",
-            heading: "Teaching across strategy, culture, public problems and methods.",
             courses: [
                 "Social Media Strategy",
                 "The Construction of Public Problems",
@@ -251,7 +247,6 @@ export const profileCopy = {
         },
         contact: {
             label: "05 / Contact",
-            heading: "Research is a conversation.",
             body: "I welcome conversations about research collaborations, teaching, speaking engagements and media enquiries.",
             emailLabel: "Email Karen Pelletier",
             linkedin: "LinkedIn",
@@ -297,7 +292,6 @@ export const profileCopy = {
         heroAction: "Explorer la recherche",
         about: {
             label: "01 / À propos",
-            heading: "J’étudie comment les plateformes numériques façonnent les connaissances publiques.",
             paragraphs: [
                 "Je suis chercheuse en médias sociaux et communication. Mes travaux examinent la manière dont les plateformes numériques transforment les connaissances publiques, la confiance et l’expertise. Je suis titulaire d’un doctorat en sciences sociales, spécialisation communication et médias, de l’Université de Genève. Ma thèse mobilisait les méthodes numériques pour étudier des discussions liées à la santé sur Twitter, Facebook et Instagram, notamment les controverses vaccinales et la visibilité de différents types de cancer.",
                 "Dans le projet UnMiSSeD, j’ai étudié la polarisation des communautés du yoga pendant et après la pandémie de COVID-19, en retraçant la séparation entre positions conspiritualistes et scientistes grâce à l’ethnographie numérique, aux entretiens et à l’analyse des plateformes. Je combine méthodes numériques, analyse visuelle des réseaux, analyse de contenu et approches qualitatives et quantitatives.",
@@ -307,7 +301,6 @@ export const profileCopy = {
         },
         research: {
             label: "02 / Recherche",
-            heading: "UnMiSSeD / The Great Yoga Split",
             paragraphs: [
                 "Dans le cadre d’UnMiSSeD—Understanding Misinformation and Science in Societal Debates—j’ai étudié la polarisation des communautés du yoga pendant la pandémie de COVID-19. Le projet analyse l’apparition d’une séparation entre positions conspiritualistes et scientistes, puis son évolution après la crise.",
                 "À travers une ethnographie numérique, des entretiens avec des influenceurs, des publics et des professeurs de yoga, ainsi qu’une analyse des plateformes, cette recherche retrace quatre trajectoires de reconfiguration de la confiance envers les institutions expertes après la pandémie.",
@@ -322,7 +315,6 @@ export const profileCopy = {
         },
         publicationSelection: {
             label: "03 / Publications",
-            heading: "La recherche devient une trace.",
             selected: "Publication sélectionnée",
             readPdf: "Lire le PDF",
             viewArchive: "Voir toutes les publications",
@@ -334,7 +326,6 @@ export const profileCopy = {
         },
         teaching: {
             label: "04 / Enseignement · 2024—2026",
-            heading: "Enseigner la stratégie, la culture, les problèmes publics et les méthodes.",
             courses: [
                 "Stratégie des médias sociaux",
                 "La construction des problèmes publics",
@@ -346,7 +337,6 @@ export const profileCopy = {
         },
         contact: {
             label: "05 / Contact",
-            heading: "La recherche est une conversation.",
             body: "Je suis ouverte aux échanges autour de collaborations de recherche, de l’enseignement, de conférences et de demandes média.",
             emailLabel: "Envoyer un e-mail à Karen Pelletier",
             linkedin: "LinkedIn",
