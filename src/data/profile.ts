@@ -234,7 +234,6 @@ export const profileCopy = {
         heroAction: "Explore the profile",
         opensInNewTab: "opens in a new tab",
         about: {
-            label: "01 / About",
             paragraphs: [
                 "Karen Pelletier is a Postdoctoral Research Fellow in the Department of Media Studies at the University of Amsterdam, supported by an SNSF Postdoc.Mobility fellowship. Her current research examines how generative AI is reshaping creative work and cultural industries. Focusing on professional illustrators, she studies how European debates about AI governance and creative rights intersect with the ways artists use, negotiate, or resist generative AI in creative economies shaped by platforms and influence culture.",
                 "Her broader research interests include conspiracy theories and conspirituality, with particular attention to how platform features and infrastructures shape their emergence, circulation, and transformation. Her previous research investigated health-related issues on social media. Her doctoral thesis used vaccination debates on Twitter and cancer-related content on Facebook and Instagram to examine the reciprocal relationships between social phenomena, platform features, and user practices.",
@@ -244,7 +243,6 @@ export const profileCopy = {
             portraitCaption: "Academic profile",
         },
         research: {
-            label: "02 / Research",
             paragraphs: [
                 "Within UnMiSSeD—Understanding Misinformation and Science in Societal Debates—I studied the polarisation of yoga communities during the COVID-19 pandemic. The project follows how a split between conspiritualist and scientistic positions emerged and evolved after the crisis.",
                 "Through digital ethnography, interviews with influencers, audiences and yoga teachers, and platform analysis, the research traces four trajectories in the post-pandemic reconfiguration of trust toward expert institutions.",
@@ -258,7 +256,6 @@ export const profileCopy = {
             methods: "Digital methods · Digital ethnography · Visual network analysis · Qualitative–quantitative approaches",
         },
         publicationSelection: {
-            label: "03 / Publications",
             badges: {
                 latest: "Latest publication",
                 selected: "Selected publication",
@@ -272,7 +269,7 @@ export const profileCopy = {
             ],
         },
         teaching: {
-            label: "04 / Teaching · 2024—2026",
+            label: "Teaching\u00a0· 2024—2026",
             courses: [
                 "Social Media Strategy",
                 "The Construction of Public Problems",
@@ -283,7 +280,6 @@ export const profileCopy = {
             summary: "Earlier teaching includes research seminars, digital methods, organisational and crisis communication, media innovation, communication practice, and digital economy and society. I have also evaluated more than 40 master’s dissertations.",
         },
         contact: {
-            label: "05 / Contact",
             body: "I welcome conversations about research collaborations, teaching, speaking engagements and media enquiries.",
             emailLabel: "Email Karen Pelletier",
             linkedin: "LinkedIn",
@@ -329,7 +325,6 @@ export const profileCopy = {
         heroAction: "Découvrir le profil",
         opensInNewTab: "ouvre dans un nouvel onglet",
         about: {
-            label: "01 / À propos",
             paragraphs: [
                 "Karen Pelletier est chercheuse postdoctorale au Département d’études des médias de l’Université d’Amsterdam. Elle bénéficie d’une bourse Postdoc.Mobility du Fonds national suisse (FNS). Ses recherches actuelles portent sur la manière dont l’IA générative transforme le travail créatif et les industries culturelles. À partir du cas des illustratrices et illustrateurs professionnels, elle étudie comment les débats européens sur la gouvernance de l’IA et les droits des créateurs rejoignent les pratiques des artistes qui utilisent l’IA générative, en négocient les usages ou y résistent dans des économies créatives façonnées par les plateformes et la culture de l’influence.",
                 "Ses recherches portent aussi sur les théories du complot et la conspiritualité. Elle s’intéresse en particulier à la manière dont les fonctionnalités et les infrastructures des plateformes façonnent leur émergence, leur circulation et leur transformation. Ses travaux antérieurs portaient sur les questions de santé dans les médias sociaux. Dans sa thèse de doctorat, elle s’est appuyée sur les débats autour de la vaccination sur Twitter et sur les contenus liés au cancer sur Facebook et Instagram pour analyser les relations réciproques entre les phénomènes sociaux, les fonctionnalités des plateformes et les pratiques des utilisateurs.",
@@ -339,7 +334,6 @@ export const profileCopy = {
             portraitCaption: "Profil académique",
         },
         research: {
-            label: "02 / Recherche",
             paragraphs: [
                 "Dans le cadre d’UnMiSSeD—Understanding Misinformation and Science in Societal Debates—j’ai étudié la polarisation des communautés du yoga pendant la pandémie de COVID-19. Le projet analyse l’apparition d’une séparation entre positions conspiritualistes et scientistes, puis son évolution après la crise.",
                 "À travers une ethnographie numérique, des entretiens avec des influenceurs, des publics et des professeurs de yoga, ainsi qu’une analyse des plateformes, cette recherche retrace quatre trajectoires de reconfiguration de la confiance envers les institutions expertes après la pandémie.",
@@ -353,7 +347,6 @@ export const profileCopy = {
             methods: "Méthodes numériques · Ethnographie numérique · Analyse visuelle des réseaux · Approches qualitatives et quantitatives",
         },
         publicationSelection: {
-            label: "03 / Publications",
             badges: {
                 latest: "Dernière publication",
                 selected: "Publication sélectionnée",
@@ -367,7 +360,7 @@ export const profileCopy = {
             ],
         },
         teaching: {
-            label: "04 / Enseignement · 2024—2026",
+            label: "Enseignement\u00a0· 2024—2026",
             courses: [
                 "Stratégie des médias sociaux",
                 "La construction des problèmes publics",
@@ -378,7 +371,6 @@ export const profileCopy = {
             summary: "Mes enseignements antérieurs couvrent notamment les séminaires de recherche, les méthodes numériques, la communication organisationnelle et de crise, l’innovation médiatique, la pratique de la communication, ainsi que l’économie et la société numériques. J’ai également évalué plus de 40 mémoires de master.",
         },
         contact: {
-            label: "05 / Contact",
             body: "Je suis ouverte aux échanges autour de collaborations de recherche, de l’enseignement, de conférences et de demandes média.",
             emailLabel: "Envoyer un e-mail à Karen Pelletier",
             linkedin: "LinkedIn",

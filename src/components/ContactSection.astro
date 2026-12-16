@@ -6,13 +6,13 @@ interface Props {
 }
 
 const { language } = Astro.props;
-const { contact: copy, opensInNewTab } = getProfileCopy(language);
+const { contact: copy, navigation, opensInNewTab } = getProfileCopy(language);
 const [emailName, emailDomain] = contact.email.split("@");
 ---
 
 <section class="profile-section contact-section" id="contact">
     <div class="contact-section__introduction">
-        <h2 class="section-label" data-reveal>{copy.label}</h2>
+        <h2 class="section-label" data-reveal><span>05</span> {navigation.contact}</h2>
         <p class="contact-section__copy" data-reveal>{copy.body}</p>
     </div>
 
